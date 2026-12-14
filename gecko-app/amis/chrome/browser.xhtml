@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!-- Amis Browser shell: our own chrome on top of Gecko. -->
+<html id="main-window"
+      xmlns="http://www.w3.org/1999/xhtml"
+      windowtype="navigator:browser"
+      sizemode="normal"
+      screenX="4" screenY="4"
+      width="1280" height="800"
+      scrolling="false"
+      persist="screenX screenY width height sizemode">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="script-src chrome: moz-src: resource: 'report-sample'"/>
+  <title>Amis Browser</title>
+  <link rel="stylesheet" href="chrome://global/skin/global.css"/>
+  <link rel="stylesheet" href="chrome://amis/content/amis.css"/>
+</head>
+<body>
+  <div id="amis-root">
+    <div id="toolbar-area">
+      <div id="tabstrip">
+        <button id="new-tab" title="Новая вкладка" aria-label="Новая вкладка">+</button>
+      </div>
+      <div id="navbar">
+        <button id="back" class="nav-button" title="Назад" disabled="disabled">‹</button>
+        <button id="forward" class="nav-button" title="Вперёд" disabled="disabled">›</button>
+        <button id="reload" class="nav-button" title="Обновить (Ctrl+R)">↻</button>
+        <button id="store-button" class="nav-button" title="Магазин расширений" aria-label="Магазин расширений">▦</button>
+        <input id="urlbar-input" type="text"
+               placeholder="Поиск или адрес  (Ctrl+Shift+Enter = чистый URL)"
+               autocomplete="off" spellcheck="false"/>
+        <span id="dev-preview-badge" title="Dev preview: not a security-hardened release">DEV PREVIEW</span>
+      </div>
+    </div>
+    <div id="content-area"></div>
+  </div>
+  <script src="chrome://global/content/customElements.js"></script>
+  <script src="chrome://amis/content/amis.js" type="application/javascript"></script>
+</body>
+</html>

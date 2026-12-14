@@ -1,0 +1,16 @@
+# -*- Mode: python; indent-tabs-mode: nil; tab-width: 4 -*-
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Our own shell window, not Firefox's browser.xhtml.
+imply_option("BROWSER_CHROME_URL", "chrome://amis/content/browser.xhtml")
+
+# Places provides the history/bookmarks backend the shell needs.
+imply_option("MOZ_PLACES", True)
+
+# Application identity (required by toolkit/moz.configure).
+imply_option("MOZ_APP_VENDOR", "Amis")
+imply_option("MOZ_APP_ID", "{6f1b3f2a-9c1e-4b7a-9f2d-3a5c8e7d1b44}")
+
+include("../toolkit/moz.configure")

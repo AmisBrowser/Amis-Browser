@@ -1,0 +1,176 @@
+/* ============================================================
+   Glass Browser - dark liquid-glass chrome
+   Prototype for Firefox ESR. Goes to <profile>/chrome/userChrome.css
+   Later becomes the fork's own browser.css.
+   Style: always dark, glass, blue-violet aurora, horizontal tabs.
+   ============================================================ */
+
+:root {
+  --gb-bg: #07070f;
+  --gb-glass: rgba(20, 20, 36, 0.46);
+  --gb-glass-strong: rgba(22, 22, 40, 0.66);
+  --gb-border: rgba(255, 255, 255, 0.13);
+  --gb-highlight: rgba(255, 255, 255, 0.07);
+  --gb-text: #eef0ff;
+  --gb-text-dim: rgba(238, 240, 255, 0.6);
+  --gb-blue: #5b8cff;
+  --gb-violet: #b45cff;
+  --gb-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- aurora backdrop ----------
+   One animated layer, toolbar-sized repaint only, no extra DOM,
+   no canvas, no shader: fits the "animation <= 25 MB" budget. */
+#navigator-toolbox {
+  background-color: var(--gb-bg) !important;
+  background-image:
+    radial-gradient(60% 140% at 28% 0%, rgba(91, 140, 255, 0.5), transparent 70%),
+    radial-gradient(70% 160% at 72% 8%, rgba(180, 92, 255, 0.45), transparent 72%),
+    linear-gradient(180deg, #0b0b19 0%, #07070f 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 220% 220%, 240% 240%, 100% 100% !important;
+  animation: gb-aurora 18s ease-in-out infinite alternate;
+  border-bottom: 1px solid var(--gb-border) !important;
+}
+
+@keyframes gb-aurora {
+  0%   { background-position: 0% 0%, 100% 0%, 0 0; }
+  50%  { background-position: 55% 35%, 45% 55%, 0 0; }
+  100% { background-position: 100% 70%, 0% 90%, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navigator-toolbox { animation: none; }
+}
+
+#browser { background: var(--gb-bg) !important; }
+#titlebar { background: transparent !important; }
+
+/* ---------- horizontal tabs ---------- */
+
+#TabsToolbar {
+  background: transparent !important;
+  padding: 6px 8px 0 !important;
+  color: var(--gb-text) !important;
+}
+
+.titlebar-spacer { display: none !important; }
+
+.tabbrowser-tab { padding-inline: 3px !important; }
+
+.tab-background {
+  border-radius: 10px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transition: background-color 160ms ease, border-color 160ms ease,
+              box-shadow 160ms ease !important;
+}
+
+.tabbrowser-tab:hover .tab-background {
+  background: var(--gb-highlight) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background:
+    linear-gradient(var(--gb-glass-strong), var(--gb-glass-strong)) padding-box,
+    linear-gradient(120deg, var(--gb-blue), var(--gb-violet)) border-box !important;
+  background-clip: padding-box, border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 6px 20px rgba(120, 100, 255, 0.28) !important;
+}
+
+.tab-label { color: var(--gb-text-dim) !important; }
+.tabbrowser-tab[selected] .tab-label { color: var(--gb-text) !important; }
+.tab-close-button { fill: var(--gb-text-dim) !important; }
+
+/* ---------- nav bar ---------- */
+
+#nav-bar {
+  background: transparent !important;
+  border-top: 0 !important;
+  padding: 8px 10px 10px !important;
+}
+
+#nav-bar toolbarbutton > .toolbarbutton-icon {
+  border-radius: 10px !important;
+  transition: background-color 140ms ease !important;
+}
+
+#nav-bar toolbarbutton:hover > .toolbarbutton-icon {
+  background-color: var(--gb-highlight) !important;
+}
+
+/* ---------- address bar: glass pill ---------- */
+
+#urlbar {
+  --urlbar-min-height: 38px !important;
+}
+
+#urlbar-background {
+  background: var(--gb-glass) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--gb-border) !important;
+  border-radius: 999px !important;
+  box-shadow:
+    inset 0 1px 0 var(--gb-highlight),
+    var(--gb-shadow) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open="true"] > #urlbar-background {
+  border-color: rgba(150, 130, 255, 0.6) !important;
+  box-shadow:
+    0 0 0 2px rgba(120, 100, 255, 0.22),
+    0 16px 44px rgba(0, 0, 0, 0.55) !important;
+}
+
+#urlbar-input {
+  color: var(--gb-text) !important;
+}
+
+#urlbar-input::placeholder {
+  color: var(--gb-text-dim) !important;
+  opacity: 1 !important;
+}
+
+/* dropdown results */
+
+#urlbar-results {
+  background: var(--gb-glass-strong) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+  border-radius: 16px !important;
+  margin-top: 6px !important;
+}
+
+.urlbarView-row { border-radius: 10px !important; }
+.urlbarView-row[selected] { background: rgba(120, 100, 255, 0.22) !important; }
+
+/* ---------- menus / panels ---------- */
+
+panel {
+  --panel-background: var(--gb-glass-strong) !important;
+  --panel-border-color: var(--gb-border) !important;
+  --panel-color: var(--gb-text) !important;
+}
+
+#appMenu-popup panelview,
+#appMenu-popup .panel-subview-body {
+  background: var(--gb-glass-strong) !important;
+}
+
+/* ---------- minimal chrome: hide clutter ---------- */
+
+#firefox-view-button,
+#save-to-pocket-button,
+#pocket-button,
+#unified-extensions-button,
+#alltabs-button,
+#PersonalToolbar {
+  display: none !important;
+}
+
+/* window controls stay readable on dark */
+.titlebar-button {
+  fill: var(--gb-text) !important;
+}

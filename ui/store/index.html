@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amis Store</title>
+<style>
+  :root {
+    --bg: #07070f;
+    --amis: rgba(20, 20, 36, 0.46);
+    --amis-strong: rgba(22, 22, 40, 0.66);
+    --border: rgba(255, 255, 255, 0.13);
+    --highlight: rgba(255, 255, 255, 0.07);
+    --text: #eef0ff;
+    --text-dim: rgba(238, 240, 255, 0.6);
+    --blue: #5b8cff;
+    --violet: #b45cff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 14px/1.45 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    background-color: var(--bg);
+    overflow-x: hidden;
+  }
+
+  /* aurora backdrop: one animated layer, cheap to paint */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 120% at 25% 0%, rgba(91, 140, 255, 0.42), transparent 70%),
+      radial-gradient(70% 140% at 75% 10%, rgba(180, 92, 255, 0.36), transparent 72%),
+      linear-gradient(180deg, #0b0b19 0%, #07070f 100%);
+    background-size: 220% 220%, 240% 240%, 100% 100%;
+    animation: aurora 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes aurora {
+    0%   { background-position: 0% 0%, 100% 0%, 0 0; }
+    50%  { background-position: 55% 35%, 45% 55%, 0 0; }
+    100% { background-position: 100% 70%, 0% 90%, 0 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px 12px;
+    background: linear-gradient(180deg, rgba(7, 7, 15, 0.85), rgba(7, 7, 15, 0));
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  .logo .dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    box-shadow: 0 4px 18px rgba(120, 100, 255, 0.5);
+  }
+
+  .search {
+    flex: 1;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--amis);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--highlight), 0 10px 28px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  .search:focus-within {
+    border-color: rgba(150, 130, 255, 0.6);
+    box-shadow: 0 0 0 2px rgba(120, 100, 255, 0.22), 0 16px 44px rgba(0, 0, 0, 0.55);
+  }
+
+  .search input {
+    flex: 1;
+    background: none;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    font: inherit;
+  }
+
+  .search input::placeholder { color: var(--text-dim); }
+
+  .search svg { opacity: 0.6; flex: none; }
+
+  main { padding: 6px 24px 40px; }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 0 18px;
+  }
+
+  .chip {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--amis);
+    color: var(--text-dim);
+    cursor: pointer;
+    font: inherit;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .chip:hover { color: var(--text); background: var(--highlight); }
+
+  .chip.active {
+    color: var(--text);
+    border-color: transparent;
+    background:
+      linear-gradient(var(--amis-strong), var(--amis-strong)) padding-box,
+      linear-gradient(120deg, var(--blue), var(--violet)) border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 6px 20px rgba(120, 100, 255, 0.28);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--amis);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 var(--highlight), 0 10px 28px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(18px) saturate(140%);
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(150, 130, 255, 0.4);
+  }
+
+  .card-top { display: flex; gap: 12px; align-items: flex-start; }
+
+  .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    flex: none;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .name { font-weight: 600; font-size: 15px; }
+
+  .author { color: var(--text-dim); font-size: 12px; }
+
+  .summary {
+    color: var(--text-dim);
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .meta {
+    display: flex;
+    gap: 14px;
+    color: var(--text-dim);
+    font-size: 12px;
+    margin-top: auto;
+  }
+
+  .meta b { color: var(--text); font-weight: 600; }
+
+  .install {
+    display: inline-flex;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    background:
+      linear-gradient(rgba(30, 28, 56, 0.9), rgba(30, 28, 56, 0.9)) padding-box,
+      linear-gradient(120deg, var(--blue), var(--violet)) border-box;
+    border: 1px solid transparent;
+    transition: filter 140ms ease;
+  }
+
+  .install:hover { filter: brightness(1.2); }
+
+  .error, .loading {
+    grid-column: 1 / -1;
+    padding: 40px;
+    text-align: center;
+    color: var(--text-dim);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+  }
+
+  .skeleton {
+    height: 172px;
+    border-radius: 16px;
+    background: linear-gradient(100deg, var(--amis) 30%, var(--highlight) 50%, var(--amis) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+    border: 1px solid var(--border);
+  }
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="dot"></span>Amis Store</div>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </svg>
+    <input id="q" type="search" placeholder="Поиск расширений..." autocomplete="off" spellcheck="false">
+  </label>
+</header>
+
+<main>
+  <div class="chips" id="chips">
+    <button class="chip active" data-q="privacy" data-type="extension">Приватность</button>
+    <button class="chip" data-q="adblock" data-type="extension">Блокировщики</button>
+    <button class="chip" data-q="password manager" data-type="extension">Пароли</button>
+    <button class="chip" data-q="youtube" data-type="extension">YouTube</button>
+    <button class="chip" data-q="dark" data-type="statictheme">Темы</button>
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</main>
+
+<script>
+  "use strict";
+
+  const API = "https://addons.mozilla.org/api/v5/addons/search/";
+  const INSTALL = (slug) => `https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi`;
+
+  const grid = document.getElementById("grid");
+  const input = document.getElementById("q");
+  const chips = document.getElementById("chips");
+
+  let controller = null;
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[ch]);
+  }
+
+  function localized(value) {
+    if (!value) return "";
+    if (typeof value === "string") return value;
+    return value["ru"] ?? value["en-US"] ?? Object.values(value)[0] ?? "";
+  }
+
+  function skeletons(count = 8) {
+    return Array.from({ length: count }, () => `<div class="skeleton"></div>`).join("");
+  }
+
+  function card(addon) {
+    const rating = addon.ratings?.average ? addon.ratings.average.toFixed(1) : "-";
+    const users = addon.average_daily_users ?? addon.weekly_downloads ?? 0;
+    const usersText = users >= 1e6 ? `${(users / 1e6).toFixed(1)} млн`
+      : users >= 1e3 ? `${Math.round(users / 1e3)} тыс`
+      : String(users);
+    const author = addon.authors?.[0]?.name ?? "неизвестен";
+    return `
+      <article class="card">
+        <div class="card-top">
+          <img class="icon" src="${esc(addon.icon_url)}" alt="" loading="lazy"
+               onerror="this.style.visibility='hidden'">
+          <div>
+            <div class="name">${esc(localized(addon.name))}</div>
+            <div class="author">${esc(author)}</div>
+          </div>
+        </div>
+        <p class="summary">${esc(localized(addon.summary))}</p>
+        <div class="meta">
+          <span>★ <b>${esc(rating)}</b></span>
+          <span>👥 <b>${esc(usersText)}</b></span>
+        </div>
+        <a class="install" href="${esc(INSTALL(addon.slug))}">Установить</a>
+      </article>`;
+  }
+
+  async function search(query, type) {
+    controller?.abort();
+    controller = new AbortController();
+    grid.innerHTML = skeletons();
+    try {
+      const params = new URLSearchParams({
+        q: query || "privacy",
+        type: type || "extension",
+        page_size: "24",
+        sort: "users",
+      });
+      const response = await fetch(`${API}?${params}`, { signal: controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      const results = data.results ?? [];
+      grid.innerHTML = results.length
+        ? results.map(card).join("")
+        : `<div class="error">Ничего не найдено</div>`;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      grid.innerHTML = `<div class="error">Не удалось загрузить каталог: ${esc(error.message)}</div>`;
+    }
+  }
+
+  chips.addEventListener("click", (event) => {
+    const chip = event.target.closest(".chip");
+    if (!chip) return;
+    chips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+    input.value = "";
+    search(chip.dataset.q, chip.dataset.type);
+  });
+
+  let timer = 0;
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    const query = input.value.trim();
+    timer = setTimeout(() => {
+      chips.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      search(query, "extension");
+    }, 300);
+  });
+
+  search("privacy", "extension");
+</script>
+</body>
+</html>

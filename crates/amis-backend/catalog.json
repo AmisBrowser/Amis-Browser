@@ -1,0 +1,137 @@
+[
+  {
+    "slug": "ublock-origin",
+    "name": "uBlock Origin",
+    "summary": "Наконец-то, быстрый и эффективный блокировщик для браузеров.",
+    "author": "Raymond Hill",
+    "rating": 4.8,
+    "users": 11913256,
+    "tags": ["privacy"]
+  },
+  {
+    "slug": "privacy-badger17",
+    "name": "Privacy Badger",
+    "summary": "Автоматически учится блокировать скрытые трекеры. Сделан EFF.",
+    "author": "EFF Technologists",
+    "rating": 4.8,
+    "users": 1990338,
+    "tags": ["privacy"]
+  },
+  {
+    "slug": "darkreader",
+    "name": "Dark Reader",
+    "summary": "Тёмная тема для каждого сайта. Берегите зрение при ночном просмотре.",
+    "author": "Dark Reader Ltd",
+    "rating": 4.5,
+    "users": 1398985,
+    "tags": ["appearance"]
+  },
+  {
+    "slug": "bitwarden-password-manager",
+    "name": "Bitwarden",
+    "summary": "Безопасный и бесплатный менеджер паролей для всех устройств.",
+    "author": "Bitwarden Inc.",
+    "rating": 4.6,
+    "users": 1085208,
+    "tags": ["password"]
+  },
+  {
+    "slug": "video-downloadhelper",
+    "name": "Video DownloadHelper",
+    "summary": "Скачивайте видео из интернета. Просто, умно и без слежки.",
+    "author": "vdh",
+    "rating": 4.3,
+    "users": 1906232,
+    "tags": ["tools", "youtube"]
+  },
+  {
+    "slug": "sponsorblock",
+    "name": "SponsorBlock",
+    "summary": "Пропускает спонсорские вставки в видео на YouTube.",
+    "author": "Ajay (SponsorBlock)",
+    "rating": 4.8,
+    "users": 840264,
+    "tags": ["youtube"]
+  },
+  {
+    "slug": "tampermonkey",
+    "name": "Tampermonkey",
+    "summary": "Самый популярный менеджер пользовательских скриптов.",
+    "author": "Jan Biniok",
+    "rating": 4.7,
+    "users": 861626,
+    "tags": ["tools"]
+  },
+  {
+    "slug": "enhancer-for-youtube",
+    "name": "Enhancer for YouTube",
+    "summary": "Больше удобства и контроля при просмотре YouTube.",
+    "author": "Max RF",
+    "rating": 4.7,
+    "users": 630817,
+    "tags": ["youtube"]
+  },
+  {
+    "slug": "grammarly-1",
+    "name": "Grammarly",
+    "summary": "ИИ-помощник для письма: грамматика, стиль и генерация текста.",
+    "author": "Grammarly",
+    "rating": 4.1,
+    "users": 540978,
+    "tags": ["tools"]
+  },
+  {
+    "slug": "clearurls",
+    "name": "ClearURLs",
+    "summary": "Автоматически удаляет трекинговые параметры из ссылок.",
+    "author": "Kevin",
+    "rating": 4.2,
+    "users": 516342,
+    "tags": ["privacy"]
+  },
+  {
+    "slug": "lastpass-password-manager",
+    "name": "LastPass",
+    "summary": "Хранение паролей и безопасный доступ с любого устройства.",
+    "author": "LastPass",
+    "rating": 3.7,
+    "users": 398237,
+    "tags": ["password"]
+  },
+  {
+    "slug": "decentraleyes",
+    "name": "Decentraleyes",
+    "summary": "Защищает от отслеживания через централизованные CDN.",
+    "author": "Thomas Rientjes",
+    "rating": 4.8,
+    "users": 251760,
+    "tags": ["privacy"]
+  },
+  {
+    "slug": "violentmonkey",
+    "name": "Violentmonkey",
+    "summary": "Поддержка пользовательских скриптов (userscripts) с открытым кодом.",
+    "author": "Gerald",
+    "rating": 4.7,
+    "users": 221342,
+    "tags": ["tools"]
+  },
+  {
+    "slug": "cookie-autodelete",
+    "name": "Cookie AutoDelete",
+    "summary": "Удаляет куки закрытых вкладок, сохраняя доверенные сайты.",
+    "author": "CAD Team",
+    "rating": 4.5,
+    "users": 159496,
+    "tags": ["privacy"]
+  },
+  {
+    "slug": "tabliss",
+    "name": "Tabliss",
+    "summary": "Красивая страница новой вкладки с настраиваемыми фонами и виджетами.",
+    "author": "tabliss.io",
+    "rating": 4.6,
+    "users": 76618,
+    "tags": ["appearance"]
+  }
+]

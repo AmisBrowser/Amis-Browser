@@ -1,0 +1,18 @@
+# Amis Browser - our own shell on the Gecko engine.
+ac_add_options --enable-application=amis
+
+# Application basename controls the profile location and Windows message
+# window name. Without this it would default to "Firefox" and share profiles.
+export MOZ_APP_BASENAME=Amis
+
+# Faster iteration while bringing the shell up.
+ac_add_options --disable-tests
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --enable-optimize
+ac_add_options --disable-crashreporter
+
+# Keep build artifacts off the small system drive. 8 GB RAM: two jobs keeps
+# the heavy Rust crates below the machine's memory limit.
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-amis
+mk_add_options MOZ_MAKE_FLAGS=-j2

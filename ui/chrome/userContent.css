@@ -1,0 +1,26 @@
+/* Glass Browser - content-side styling.
+   Goes to <profile>/chrome/userContent.css */
+
+@-moz-document url("about:blank"), url("about:newtab"), url("about:home") {
+  :root {
+    background:
+      radial-gradient(70% 90% at 30% 20%, rgba(91, 140, 255, 0.35), transparent 65%),
+      radial-gradient(80% 100% at 70% 70%, rgba(180, 92, 255, 0.3), transparent 70%),
+      #07070f !important;
+  }
+
+  body {
+    background: transparent !important;
+    color: #eef0ff !important;
+  }
+
+  .search-handoff-button,
+  .fake-textbox,
+  .search-wrapper input {
+    background: rgba(20, 20, 36, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
+    border-radius: 999px !important;
+    color: #eef0ff !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+  }
+}

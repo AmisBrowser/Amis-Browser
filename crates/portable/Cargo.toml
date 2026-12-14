@@ -1,0 +1,19 @@
+[package]
+name = "amis-portable"
+version = "0.1.0"
+edition = "2021"
+description = "Single-file portable launcher for Amis Browser"
+build = "build.rs"
+
+[[bin]]
+name = "amis-portable"
+path = "src/main.rs"
+
+[dependencies]
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["winuser"] }
+
+[build-dependencies]
+winres = "0.1"

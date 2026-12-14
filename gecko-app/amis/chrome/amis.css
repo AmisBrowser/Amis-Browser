@@ -1,0 +1,212 @@
+/* Amis Browser shell - dark liquid amis, blue-violet aurora.
+   One animated background layer on the toolbar; no canvas, no shader. */
+
+:root {
+  --gb-bg: #07070f;
+  --gb-amis: rgba(20, 20, 36, 0.46);
+  --gb-amis-strong: rgba(22, 22, 40, 0.66);
+  --gb-border: rgba(255, 255, 255, 0.13);
+  --gb-highlight: rgba(255, 255, 255, 0.07);
+  --gb-text: #eef0ff;
+  --gb-text-dim: rgba(238, 240, 255, 0.6);
+  --gb-blue: #5b8cff;
+  --gb-violet: #b45cff;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--gb-bg);
+  color: var(--gb-text);
+  font: 13px/1.4 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+#amis-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--gb-bg);
+}
+
+/* ---------- aurora backdrop ---------- */
+
+#toolbar-area {
+  background-color: var(--gb-bg);
+  background-image:
+    radial-gradient(60% 140% at 28% 0%, rgba(91, 140, 255, 0.5), transparent 70%),
+    radial-gradient(70% 160% at 72% 8%, rgba(180, 92, 255, 0.45), transparent 72%),
+    linear-gradient(180deg, #0b0b19 0%, #07070f 100%);
+  background-repeat: no-repeat;
+  background-size: 220% 220%, 240% 240%, 100% 100%;
+  animation: gb-aurora 18s ease-in-out infinite alternate;
+  border-bottom: 1px solid var(--gb-border);
+  padding: 6px 8px 8px;
+}
+
+@keyframes gb-aurora {
+  0%   { background-position: 0% 0%, 100% 0%, 0 0; }
+  50%  { background-position: 55% 35%, 45% 55%, 0 0; }
+  100% { background-position: 100% 70%, 0% 90%, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #toolbar-area { animation: none; }
+}
+
+/* ---------- horizontal tabs ---------- */
+
+#tabstrip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 2px 6px;
+  overflow: hidden;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 90px;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gb-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: default;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.tab:hover { background: var(--gb-highlight); }
+
+.tab.active {
+  color: var(--gb-text);
+  background:
+    linear-gradient(var(--gb-amis-strong), var(--gb-amis-strong)) padding-box,
+    linear-gradient(120deg, var(--gb-blue), var(--gb-violet)) border-box;
+  background-clip: padding-box, border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 6px 20px rgba(120, 100, 255, 0.28);
+}
+
+.tab .title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab .close {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.6;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.tab .close:hover { opacity: 1; }
+
+#new-tab {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gb-text);
+  font-size: 16px;
+  cursor: pointer;
+  appearance: none;
+}
+
+#new-tab:hover { background: var(--gb-highlight); }
+
+/* ---------- address bar ---------- */
+
+#navbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-button {
+  width: 32px;
+  height: 34px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--gb-text);
+  font-size: 18px;
+  cursor: pointer;
+  appearance: none;
+}
+
+.nav-button:hover:not([disabled]) { background: var(--gb-highlight); }
+.nav-button[disabled] { opacity: 0.35; }
+#store-button { font-size: 15px; }
+
+#dev-preview-badge {
+  flex: none;
+  margin-left: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 180, 80, 0.35);
+  background: rgba(255, 160, 60, 0.12);
+  color: rgba(255, 220, 170, 0.9);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+#urlbar-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gb-border);
+  background: var(--gb-amis);
+  color: var(--gb-text);
+  font: inherit;
+  outline: 0;
+  box-shadow: inset 0 1px 0 var(--gb-highlight), 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+#urlbar-input::placeholder { color: var(--gb-text-dim); }
+
+#urlbar-input:focus {
+  border-color: rgba(150, 130, 255, 0.6);
+  box-shadow: 0 0 0 2px rgba(120, 100, 255, 0.22), 0 16px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- content ---------- */
+
+#content-area {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background:
+    radial-gradient(60% 140% at 28% 0%, rgba(91, 140, 255, 0.5), transparent 70%),
+    radial-gradient(70% 160% at 72% 8%, rgba(180, 92, 255, 0.45), transparent 72%),
+    linear-gradient(180deg, #0b0b19 0%, #07070f 100%);
+  background-repeat: no-repeat;
+  background-size: 220% 220%, 240% 240%, 100% 100%;
+  animation: gb-aurora 18s ease-in-out infinite alternate;
+}
+
+#content-area browser {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+
+#content-area browser[hidden] {
+  display: none;
+}
+
+

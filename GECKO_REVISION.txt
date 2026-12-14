@@ -1,0 +1,6 @@
+﻿Gecko revision: 436fceea3a08ff3289126235ab272ab635d781b0 (F:\gecko\firefox)
+Build: obj-amis (mozconfig: --enable-application=amis, --disable-debug, --enable-optimize, MOZ_OBJDIR=obj-amis)
+Local Amis files (in-tree):
+- amis/ (app, chrome, branding, components, app.mozbuild, confvars.sh, moz.build, moz.configure)
+- see gecko-app/amis in project source for tracked copy
+Note: generate a full patch list with git diff --name-only / git diff > amis-local.patch before public release.

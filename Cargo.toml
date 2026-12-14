@@ -1,0 +1,10 @@
+[workspace]
+members = ["crates/url-engine", "crates/portable", "crates/amis-backend"]
+resolver = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,13 @@
+[package]
+name = "url-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Clean-URL core of the instant search (Ctrl+Shift+Enter) for Glass Browser"
+
+[lib]
+name = "url_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "omnibox"
+path = "src/main.rs"

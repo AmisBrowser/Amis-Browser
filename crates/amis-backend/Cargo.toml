@@ -1,0 +1,27 @@
+[package]
+name = "amis-backend"
+version = "0.1.0"
+edition = "2021"
+description = "Amis Browser Rust services: store, XPI, SQLite, adblock, logging, IPC"
+
+[[bin]]
+name = "amis-backend"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+url = "2"
+rusqlite = { version = "0.44", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+base64 = "0.22"
+sha2 = "0.10"
+hex = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+getrandom = "0.2"
+adblock = { version = "0.13", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["processthreadsapi", "handleapi", "winnt", "winbase"] }

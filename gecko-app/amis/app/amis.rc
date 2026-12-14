@@ -1,0 +1,14 @@
+// Windows resources for amis.exe: application icon and Start-menu name.
+// create_rc.py wraps this file with VERSIONINFO and compiles it with the
+// build's DEFINES, so AMIS_ICO comes from app/moz.build.
+
+#include <windows.h>
+
+// 1 = nsNativeAppSupportWin.h IDI_APPICON; 32512 = IDI_APPLICATION.
+1 ICON AMIS_ICO
+32512 ICON AMIS_ICO
+
+STRINGTABLE DISCARDABLE
+BEGIN
+    103, "@MOZ_APP_DISPLAYNAME@"
+END

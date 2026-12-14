@@ -1,0 +1,5 @@
+﻿Amis Browser third-party notices
+
+- Gecko / Firefox components: Mozilla Public License 2.0.
+- Rust dependencies: generate with cargo about / cargo deny before release.
+- Include exact Gecko revision/patch set used for the build before public distribution.

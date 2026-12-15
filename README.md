@@ -1,5 +1,7 @@
 # Amis Browser
 
+> Канонический репозиторий: <https://github.com/AmisBrowser/Amis-Browser>
+
 Amis Browser — экспериментальный браузер на движке Gecko/Firefox с собственной
 оболочкой (shell) и Rust-backend'ом для локальных функций: каталог расширений,
 проверка и установка XPI, SQLite-настройки, история, закладки и adblock.

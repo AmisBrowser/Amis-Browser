@@ -65,10 +65,10 @@ Foundation — и то, что нужно сделать до подачи за�
 | Поле | Значение |
 | --- | --- |
 | Project Name | Amis Browser |
-| Repository URL | https://github.com/AmisBrowser/AmisBrowser |
-| Homepage URL | https://github.com/AmisBrowser/AmisBrowser |
-| Download URL | https://github.com/AmisBrowser/AmisBrowser/releases |
-| Privacy Policy URL | https://github.com/AmisBrowser/AmisBrowser/blob/master/docs/PRIVACY.md |
+| Repository URL | https://github.com/AmisBrowser/Amis-Browser |
+| Homepage URL | https://github.com/AmisBrowser/Amis-Browser |
+| Download URL | https://github.com/AmisBrowser/Amis-Browser/releases |
+| Privacy Policy URL | https://github.com/AmisBrowser/Amis-Browser/blob/main/docs/PRIVACY.md |
 | License | MPL-2.0 |
 | Tagline | Experimental Gecko-based browser with a Rust backend |
 | Category | Web Browser / Developer Tools (уточнить в форме) |

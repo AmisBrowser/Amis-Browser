@@ -1,5 +1,7 @@
 # Amis Browser
 
+> Canonical repository: <https://github.com/AmisBrowser/Amis-Browser>
+
 Amis Browser is an experimental browser built on Gecko/Firefox with a custom
 shell and a local Rust backend for extension catalog, XPI validation/install,
 SQLite settings, history, bookmarks, and adblock.

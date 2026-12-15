@@ -12,6 +12,6 @@
   <pe-file path="AmisBrowser.exe" product-name="Amis Browser">
     <authenticode-sign
       description="Amis Browser portable launcher"
-      description-url="https://github.com/AmisBrowser/AmisBrowser" />
+      description-url="https://github.com/AmisBrowser/Amis-Browser" />
   </pe-file>
 </artifact-configuration>

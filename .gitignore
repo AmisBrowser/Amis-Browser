@@ -1,7 +1,6 @@
 # Build outputs
 /target/
 /**/target/
-F:\
 
 # Gecko objdir / packaged artifacts (kept outside repo, but ignore if present)
 obj-*/

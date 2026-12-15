@@ -72,3 +72,5 @@ Gecko revision and the local patch manifest are in
 [GECKO_REVISION.txt](GECKO_REVISION.txt) and
 [docs/GECKO_PATCHES.md](docs/GECKO_PATCHES.md).
 Privacy: [docs/PRIVACY.md](docs/PRIVACY.md).
+Code signing is not enabled yet; releases are unsigned previews. See
+[docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).

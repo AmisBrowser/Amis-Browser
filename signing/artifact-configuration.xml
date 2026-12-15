@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration for the Amis Browser portable launcher.
+
+  This signs the outer AmisBrowser.exe (the self-extracting launcher).
+  The Gecko runtime and the Rust backend inside the payload stay unsigned.
+
+  Activate only after the SignPath Foundation application is approved and the
+  metadata restrictions below match the produced binary.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <pe-file path="AmisBrowser.exe" product-name="Amis Browser">
+    <authenticode-sign
+      description="Amis Browser portable launcher"
+      description-url="https://github.com/AmisBrowser/AmisBrowser" />
+  </pe-file>
+</artifact-configuration>

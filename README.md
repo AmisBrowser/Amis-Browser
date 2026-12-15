@@ -116,6 +116,7 @@ ui/                 Экспериментальные userChrome-стили (н
 - Приватность: [docs/PRIVACY.md](docs/PRIVACY.md).
 - Сборка и релиз: [docs/BUILD.md](docs/BUILD.md),
   [docs/RELEASE.md](docs/RELEASE.md).
+- Подпись кода (пока не подключена; релизы unsigned): [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).
 
 ## English
 

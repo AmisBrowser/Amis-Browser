@@ -45,6 +45,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\make-portable.ps1 -D
 
 Authenticode-подпись portable launcher/бинарников — отдельный этап после настройки сертификата. До подписи релиз должен помечаться как unsigned preview.
 
+Бесплатный доверенный сертификат для нового OSS-проекта получить нельзя «сразу»:
+единственный реальный вариант — SignPath Foundation, но он требует репутацию
+проекта, MFA и проверяемую CI-сборку. Платные альтернативы и пошаговый план:
+[docs/CODE_SIGNING.md](CODE_SIGNING.md). Шаблон artifact configuration:
+[signing/artifact-configuration.xml](../signing/artifact-configuration.xml).
+
 ## Чеклист артефактов репозитория
 
 - `README.md` / `README.en.md`

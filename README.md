@@ -15,7 +15,7 @@ Amis Browser — экспериментальный браузер на движ
 ## Что уже работает
 
 - Запускается **ровно одно** окно браузера (единственный создатель окна —
-> `AmisContentHandler`; `toolkit.defaultChromeURI` не используется).
+  `AmisContentHandler`; `toolkit.defaultChromeURI` не используется).
 - Вкладки, адресная строка, кнопки назад/вперёд/обновить, поиск, DEV PREVIEW badge.
 - F11 — полноэкранный режим, Ctrl+L — адресная строка, Ctrl+R — обновление,
   Ctrl+Shift+Enter — «чистый» URL без поиска.
@@ -109,8 +109,13 @@ ui/                 Экспериментальные userChrome-стили (н
 - Собственный код проекта: MPL-2.0, полный текст — [LICENSE](LICENSE).
 - Gecko/Firefox: MPL-2.0 и другие лицензии Mozilla; см. [NOTICE.txt](NOTICE.txt).
 - Rust-зависимости: список — [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt),
+  лицензии — [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md),
   точные версии — [Cargo.lock](Cargo.lock).
-- Ревизия Gecko и локальные патчи: [GECKO_REVISION.txt](GECKO_REVISION.txt).
+- Ревизия Gecko и локальные патчи: [GECKO_REVISION.txt](GECKO_REVISION.txt),
+  полный манифест — [docs/GECKO_PATCHES.md](docs/GECKO_PATCHES.md).
+- Приватность: [docs/PRIVACY.md](docs/PRIVACY.md).
+- Сборка и релиз: [docs/BUILD.md](docs/BUILD.md),
+  [docs/RELEASE.md](docs/RELEASE.md).
 
 ## English
 

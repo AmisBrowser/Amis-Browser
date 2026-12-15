@@ -1,59 +1,52 @@
-# Amis Browser - план
+# Amis Browser — план и статус
 
-Gecko-браузер под Windows: минимум функций, тёмный «жидкое стекло» в стиле iOS 26+,
-голубо-фиолетовая аврора, горизонтальные вкладки, uBlock Origin вшит, единственная
-доп. функция - мгновенный поиск по `Ctrl+Shift+Enter`.
+## Идея
 
-## Ограничение, которое определяет всё
+Gecko-браузер под Windows с собственной минимальной оболочкой: тёмное «жидкое
+стекло», голубо-фиолетовая аврора, горизонтальные вкладки, встроенный магазин
+расширений и быстрый чистый URL по `Ctrl+Shift+Enter`.
 
-Gecko нельзя встроить в стороннее приложение на Windows: embedding API удалён,
-GeckoView существует только под Android. Значит «браузер с нуля на Gecko» = форк
-исходников Firefox: движок Gecko остаётся, а оболочку (UI, вкладки, omnibox, поиск,
-настройки) пишем свою и выкидываем всё лишнее.
+Gecko нельзя встроить в стороннее приложение на Windows (embedding API удалён),
+поэтому Amis — это собственное application directory поверх дерева Gecko, а не
+плагин к Firefox.
 
-## Архитектура
+## Архитектура (реализовано)
 
-```
+```text
 amis-browser/
   Cargo.toml                  Rust workspace
-  crates/url-engine/          логика чистого URL (готово, 12 тестов)
-  ui/chrome/                  прототип интерфейса (userChrome/userContent)
-  ui/prefs/                   autoconfig: без телеметрии, тёмная тема
-  docs/PLAN.md                этот файл
+  crates/url-engine/          нормализация/чистый URL (12 тестов)
+  crates/amis-backend/        loopback HTTP/JSON: store, XPI, SQLite, adblock
+  crates/portable/            однофайловый portable-лаунчер
+  gecko-app/amis/             application directory: app/chrome/components/branding
+  gecko-app/mozconfig         конфигурация сборки Gecko
+  scripts/                    bootstrap/build/sync/package/prereqs
+  docs/                       архитектура, сборка, релиз, приватность, патчи
+  ui/                         ранний прототип стилей (не входит в сборку)
 ```
 
-Дальше в Rust (всё, что не ядро): разрешение ввода omnibox, политика поиска,
-обёртка над Gecko-протоколом форка, конфиг, сборка.
+## Что сделано
 
-## Магазин расширений
+- **M0 — прототип:** Rust-ядро чистого URL и CSS-прототип интерфейса.
+- **M1 — свой браузер на Gecko:** application directory `amis/`, собственный
+  shell (`browser.xhtml`, `amis.js`, `amis.css`), вкладки, omnibox, F11,
+  `Ctrl+L`/`Ctrl+R`/`Ctrl+Shift+Enter`, страница магазина.
+- **M2 — сборка и упаковка:** Windows-сборка через `mach`, Rust backend и
+  portable-лаунчер одним `.exe`, portable-профиль.
+- **M3 — стабилизация Alpha:** одно окно при старте, backend на эфемерном порту
+  с токеном только в памяти, установка подписанных XPI, adblock, SQLite
+  история/закладки/настройки, документация и CI.
 
-Так как браузер на Gecko, расширения - это обычные WebExtensions, как в Firefox.
-Магазин: встроенная страница `ui/store/index.html` (стеклянный стиль браузера),
-каталог - через публичный AMO API, установка - через нативный Gecko install flow.
-Собственный каталог/сервер - после M1, если понадобится.
+## Текущий статус
 
+Alpha / DEV PREVIEW. Основные пользовательские сценарии работают; сборка
+неподписанная, single-process режим без sandbox — это осознанное ограничение
+preview (см. `SECURITY.md`).
 
-## Семантика мгновенного поиска
+## Дальше (вне текущего Alpha)
 
-- `Ctrl+Shift+Enter` - режим CleanUrl: только настоящие URL, никогда не поиск,
-  редирект-обёртки (Google `/url?q=`, Facebook `l.php`, DuckDuckGo `uddg`, YouTube
-  `/redirect`) разворачиваются в конечный сайт. Если это не URL - ничего не открывается.
-- Обычный `Enter` - как в обычном браузере: URL, если получилось, иначе поиск Google.
-
-## Этапы
-
-- **M0 - прототип (сейчас):** Rust-ядро поиска + CSS-дизайн на Firefox ESR,
-  страница магазина расширений.
-- **M1 - свой браузер на Gecko:** дерево mozilla-central (`F:\gecko\gecko-dev`),
-  собственный application directory `amis/` поверх Gecko, свой UI, вшивание
-  uBlock Origin, нативный `Ctrl+Shift+Enter`, магазин как внутренняя страница.
-- **M2 - сборка:** Windows-сборка (Visual Studio Build Tools, Rust, `./mach build`),
-  установщик.
-- **M3 - отточка:** производительность, память анимации, полировка стекла.
-
-## Требования для M1-M2
-
-- Visual Studio Build Tools + Windows SDK;
-- Rust (есть: 1.97.1);
-- ~100+ ГБ диска и несколько часов на первую сборку;
-- интернет для `./mach bootstrap`.
+- Authenticode-подпись релизных бинарников (нужен сертификат).
+- Постепенный возврат многопроцессности/e10s и sandbox при появлении
+  launcher-процесса с Windows sandbox broker.
+- Расширение настроек, закладок и истории в UI.
+- Полная автоматизация UI-тестов магазина и установки расширений.

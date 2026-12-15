@@ -65,5 +65,10 @@ console window.
 ## License
 
 Project code is MPL-2.0; see [LICENSE](LICENSE). Gecko/Firefox and Rust
-dependency notices are in [NOTICE.txt](NOTICE.txt) and
-[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+dependency notices are in [NOTICE.txt](NOTICE.txt),
+[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), and
+[docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
+Gecko revision and the local patch manifest are in
+[GECKO_REVISION.txt](GECKO_REVISION.txt) and
+[docs/GECKO_PATCHES.md](docs/GECKO_PATCHES.md).
+Privacy: [docs/PRIVACY.md](docs/PRIVACY.md).

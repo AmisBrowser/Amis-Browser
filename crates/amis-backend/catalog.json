@@ -2,7 +2,7 @@
   {
     "slug": "ublock-origin",
     "name": "uBlock Origin",
-    "summary": "Наконец-то, быстрый и эффективный блокировщик для браузеров.",
+    "summary": "Finally, a fast and efficient blocker for browsers.",
     "author": "Raymond Hill",
     "rating": 4.8,
     "users": 11913256,
@@ -11,7 +11,7 @@
   {
     "slug": "privacy-badger17",
     "name": "Privacy Badger",
-    "summary": "Автоматически учится блокировать скрытые трекеры. Сделан EFF.",
+    "summary": "Automatically learns to block hidden trackers. Made by EFF.",
     "author": "EFF Technologists",
     "rating": 4.8,
     "users": 1990338,
@@ -20,7 +20,7 @@
   {
     "slug": "darkreader",
     "name": "Dark Reader",
-    "summary": "Тёмная тема для каждого сайта. Берегите зрение при ночном просмотре.",
+    "summary": "Dark theme for every website. Protect your eyes at night.",
     "author": "Dark Reader Ltd",
     "rating": 4.5,
     "users": 1398985,
@@ -29,7 +29,7 @@
   {
     "slug": "bitwarden-password-manager",
     "name": "Bitwarden",
-    "summary": "Безопасный и бесплатный менеджер паролей для всех устройств.",
+    "summary": "A secure and free password manager for all your devices.",
     "author": "Bitwarden Inc.",
     "rating": 4.6,
     "users": 1085208,
@@ -38,7 +38,7 @@
   {
     "slug": "video-downloadhelper",
     "name": "Video DownloadHelper",
-    "summary": "Скачивайте видео из интернета. Просто, умно и без слежки.",
+    "summary": "Download videos from the web. Simple, smart and private.",
     "author": "vdh",
     "rating": 4.3,
     "users": 1906232,
@@ -47,7 +47,7 @@
   {
     "slug": "sponsorblock",
     "name": "SponsorBlock",
-    "summary": "Пропускает спонсорские вставки в видео на YouTube.",
+    "summary": "Skips sponsor segments in YouTube videos.",
     "author": "Ajay (SponsorBlock)",
     "rating": 4.8,
     "users": 840264,
@@ -56,7 +56,7 @@
   {
     "slug": "tampermonkey",
     "name": "Tampermonkey",
-    "summary": "Самый популярный менеджер пользовательских скриптов.",
+    "summary": "The most popular userscript manager.",
     "author": "Jan Biniok",
     "rating": 4.7,
     "users": 861626,
@@ -65,7 +65,7 @@
   {
     "slug": "enhancer-for-youtube",
     "name": "Enhancer for YouTube",
-    "summary": "Больше удобства и контроля при просмотре YouTube.",
+    "summary": "More convenience and control when watching YouTube.",
     "author": "Max RF",
     "rating": 4.7,
     "users": 630817,
@@ -74,7 +74,7 @@
   {
     "slug": "grammarly-1",
     "name": "Grammarly",
-    "summary": "ИИ-помощник для письма: грамматика, стиль и генерация текста.",
+    "summary": "AI writing assistant: grammar, style and text generation.",
     "author": "Grammarly",
     "rating": 4.1,
     "users": 540978,
@@ -83,7 +83,7 @@
   {
     "slug": "clearurls",
     "name": "ClearURLs",
-    "summary": "Автоматически удаляет трекинговые параметры из ссылок.",
+    "summary": "Automatically removes tracking parameters from links.",
     "author": "Kevin",
     "rating": 4.2,
     "users": 516342,
@@ -92,7 +92,7 @@
   {
     "slug": "lastpass-password-manager",
     "name": "LastPass",
-    "summary": "Хранение паролей и безопасный доступ с любого устройства.",
+    "summary": "Password storage and secure access from any device.",
     "author": "LastPass",
     "rating": 3.7,
     "users": 398237,
@@ -101,7 +101,7 @@
   {
     "slug": "decentraleyes",
     "name": "Decentraleyes",
-    "summary": "Защищает от отслеживания через централизованные CDN.",
+    "summary": "Protects against tracking through centralized CDNs.",
     "author": "Thomas Rientjes",
     "rating": 4.8,
     "users": 251760,
@@ -110,7 +110,7 @@
   {
     "slug": "violentmonkey",
     "name": "Violentmonkey",
-    "summary": "Поддержка пользовательских скриптов (userscripts) с открытым кодом.",
+    "summary": "Open-source userscript support.",
     "author": "Gerald",
     "rating": 4.7,
     "users": 221342,
@@ -119,7 +119,7 @@
   {
     "slug": "cookie-autodelete",
     "name": "Cookie AutoDelete",
-    "summary": "Удаляет куки закрытых вкладок, сохраняя доверенные сайты.",
+    "summary": "Deletes cookies from closed tabs while keeping trusted sites.",
     "author": "CAD Team",
     "rating": 4.5,
     "users": 159496,
@@ -128,7 +128,7 @@
   {
     "slug": "tabliss",
     "name": "Tabliss",
-    "summary": "Красивая страница новой вкладки с настраиваемыми фонами и виджетами.",
+    "summary": "A beautiful new tab page with customizable backgrounds and widgets.",
     "author": "tabliss.io",
     "rating": 4.6,
     "users": 76618,

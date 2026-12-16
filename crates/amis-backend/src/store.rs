@@ -252,21 +252,21 @@ pub fn catalog(
 
 pub fn manifest_from_bytes(bytes: &[u8]) -> Result<ManifestInfo, String> {
     if bytes.is_empty() {
-        return Err("пустой XPI".to_string());
+        return Err("empty XPI".to_string());
     }
     if bytes.len() > MAX_XPI {
-        return Err(format!("XPI слишком большой: {} байт", bytes.len()));
+        return Err(format!("XPI is too large: {} bytes", bytes.len()));
     }
     let reader = Cursor::new(bytes);
-    let mut archive = zip::ZipArchive::new(reader).map_err(|e| format!("не ZIP/XPI: {e}"))?;
+    let mut archive = zip::ZipArchive::new(reader).map_err(|e| format!("not a ZIP/XPI: {e}"))?;
     if archive.len() > MAX_ENTRIES {
-        return Err("слишком много файлов в XPI".to_string());
+        return Err("too many files in XPI".to_string());
     }
     let mut total = 0u64;
     for index in 0..archive.len() {
         let entry = archive
             .by_index(index)
-            .map_err(|e| format!("повреждённый XPI: {e}"))?;
+            .map_err(|e| format!("corrupt XPI: {e}"))?;
         let name = entry.name().to_string();
         if name.starts_with('/')
             || name.contains('\\')
@@ -276,18 +276,18 @@ pub fn manifest_from_bytes(bytes: &[u8]) -> Result<ManifestInfo, String> {
                 .split('/')
                 .any(|part| part == ".." || part.is_empty())
         {
-            return Err("небезопасный путь внутри XPI".to_string());
+            return Err("unsafe path inside XPI".to_string());
         }
         total = total.saturating_add(entry.size());
         if total > MAX_UNCOMPRESSED {
-            return Err("XPI распаковывается в слишком большой размер".to_string());
+            return Err("XPI unpacks to an oversized result".to_string());
         }
     }
     let entry = archive
         .by_name("manifest.json")
-        .map_err(|_| "в XPI нет manifest.json в корне".to_string())?;
+        .map_err(|_| "XPI has no manifest.json at its root".to_string())?;
     if entry.size() > MAX_MANIFEST as u64 {
-        return Err("manifest.json слишком большой".to_string());
+        return Err("manifest.json is too large".to_string());
     }
     let mut text = String::new();
     entry
@@ -295,15 +295,15 @@ pub fn manifest_from_bytes(bytes: &[u8]) -> Result<ManifestInfo, String> {
         .read_to_string(&mut text)
         .map_err(|e| format!("manifest.json: {e}"))?;
     if text.len() > MAX_MANIFEST {
-        return Err("manifest.json слишком большой".to_string());
+        return Err("manifest.json is too large".to_string());
     }
     let value: Value = serde_json::from_str(&text).map_err(|e| format!("manifest JSON: {e}"))?;
     if !value.is_object() {
-        return Err("manifest.json должен быть объектом".to_string());
+        return Err("manifest.json must be an object".to_string());
     }
-    let name = pick_localized(&value["name"]).ok_or("в manifest нет name")?;
+    let name = pick_localized(&value["name"]).ok_or("manifest has no name")?;
     if name.len() > 256 {
-        return Err("name в manifest слишком длинный".to_string());
+        return Err("name in manifest is too long".to_string());
     }
     let version = value["version"]
         .as_str()
@@ -311,11 +311,11 @@ pub fn manifest_from_bytes(bytes: &[u8]) -> Result<ManifestInfo, String> {
         .unwrap_or("0.0.0")
         .to_string();
     if version.len() > 64 {
-        return Err("version в manifest слишком длинная".to_string());
+        return Err("version in manifest is too long".to_string());
     }
     let manifest_version = value["manifest_version"].as_i64().unwrap_or(2);
     if manifest_version != 2 && manifest_version != 3 {
-        return Err("manifest_version должен быть 2 или 3".to_string());
+        return Err("manifest_version must be 2 or 3".to_string());
     }
     let id = value
         .pointer("/browser_specific_settings/gecko/id")
@@ -327,7 +327,7 @@ pub fn manifest_from_bytes(bytes: &[u8]) -> Result<ManifestInfo, String> {
         })
         .map(str::to_string);
     if id.as_ref().map(|value| value.len() > 256).unwrap_or(false) {
-        return Err("id расширения слишком длинный".to_string());
+        return Err("extension id is too long".to_string());
     }
     let description = pick_localized(&value["description"]);
     Ok(ManifestInfo {
@@ -344,7 +344,7 @@ pub fn validate_xpi_file(path: &Path) -> Result<Value, String> {
         .map_err(|e| format!("{}: {e}", path.display()))?
         .len();
     if size > MAX_XPI as u64 {
-        return Err("XPI слишком большой".to_string());
+        return Err("XPI is too large".to_string());
     }
     let bytes = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
     let manifest = manifest_from_bytes(&bytes)?;
@@ -365,7 +365,7 @@ fn read_sidecar(path: &Path) -> Option<Value> {
 pub fn download(client: &Client, data_dir: &Path, slug: &str) -> Result<Value, String> {
     let slug = slug.trim();
     if slug.is_empty() || !slug.chars().all(|ch| ch.is_ascii_alphanumeric() || matches!(ch, '-' | '_' | '.')) {
-        return Err("некорректный slug расширения".to_string());
+        return Err("invalid extension slug".to_string());
     }
     let xpi_dir = data_dir.join("store").join("xpi");
     ensure_dir(&xpi_dir)?;
@@ -374,7 +374,7 @@ pub fn download(client: &Client, data_dir: &Path, slug: &str) -> Result<Value, S
     if let Some(sidecar) = read_sidecar(&sidecar_path) {
         if let Some(file) = sidecar["file"].as_str() {
             if !is_plain_file_name(file) {
-                return Err("некорректное имя файла в кеше".to_string());
+                return Err("invalid cache filename".to_string());
             }
             let path = xpi_dir.join(file);
             if std::fs::metadata(&path)
@@ -411,9 +411,9 @@ pub fn download(client: &Client, data_dir: &Path, slug: &str) -> Result<Value, S
         .header("User-Agent", "AmisBrowser/0.1 (+https://github.com/amis-browser)")
         .header("Accept", "application/x-xpinstall,application/octet-stream")
         .send()
-        .map_err(|e| format!("скачивание XPI: {e}"))?;
+        .map_err(|e| format!("XPI download: {e}"))?;
     if !response.status().is_success() {
-        return Err(format!("AMO вернул HTTP {}", response.status()));
+        return Err(format!("AMO returned HTTP {}", response.status()));
     }
     if !is_mozilla_download_host(response.url().as_str()) {
         return Err("AMO redirect outside Mozilla hosts blocked".to_string());
@@ -423,15 +423,15 @@ pub fn download(client: &Client, data_dir: &Path, slug: &str) -> Result<Value, S
         .map(|len| len > MAX_XPI as u64)
         .unwrap_or(false)
     {
-        return Err("XPI слишком большой".to_string());
+        return Err("XPI is too large".to_string());
     }
     let mut bytes = Vec::new();
     response
         .take(MAX_XPI as u64 + 1)
         .read_to_end(&mut bytes)
-        .map_err(|e| format!("чтение XPI: {e}"))?;
+        .map_err(|e| format!("reading XPI: {e}"))?;
     if bytes.len() > MAX_XPI {
-        return Err("XPI слишком большой".to_string());
+        return Err("XPI is too large".to_string());
     }
     let manifest = manifest_from_bytes(&bytes)?;
     let sha256 = sha256_hex(&bytes);
@@ -461,7 +461,7 @@ pub fn download(client: &Client, data_dir: &Path, slug: &str) -> Result<Value, S
         );
         path = xpi_dir.join(&file_name);
         std::fs::write(&path, &bytes)
-            .map_err(|retry| format!("запись XPI ({error}; retry: {retry})"))?;
+            .map_err(|retry| format!("writing XPI ({error}; retry: {retry})"))?;
     }
 
     let payload = json!({
@@ -481,27 +481,27 @@ pub fn download(client: &Client, data_dir: &Path, slug: &str) -> Result<Value, S
 /// Build a valid unpacked extension manifest for a pasted manifest.json.
 pub fn normalize_manifest(text: &str) -> Result<(Value, String, String), String> {
     if text.len() > MAX_MANIFEST {
-        return Err("manifest.json слишком большой".to_string());
+        return Err("manifest.json is too large".to_string());
     }
     let mut value: Value = serde_json::from_str(text).map_err(|e| format!("manifest JSON: {e}"))?;
     if !value.is_object() {
-        return Err("manifest должен быть JSON-объектом".to_string());
+        return Err("manifest must be a JSON object".to_string());
     }
     let manifest_version = value["manifest_version"].as_i64().unwrap_or(2);
     if manifest_version != 2 && manifest_version != 3 {
-        return Err("manifest_version должен быть 2 или 3".to_string());
+        return Err("manifest_version must be 2 or 3".to_string());
     }
-    let name = pick_localized(&value["name"]).ok_or("в manifest нет name")?;
+    let name = pick_localized(&value["name"]).ok_or("manifest has no name")?;
     if name.len() > 256 {
-        return Err("name в manifest слишком длинный".to_string());
+        return Err("name in manifest is too long".to_string());
     }
     let version = value["version"]
         .as_str()
         .filter(|text| !text.is_empty())
-        .ok_or("в manifest нет version")?
+        .ok_or("manifest has no version")?
         .to_string();
     if version.len() > 64 {
-        return Err("version в manifest слишком длинная".to_string());
+        return Err("version in manifest is too long".to_string());
     }
     let mut id = value
         .pointer("/browser_specific_settings/gecko/id")

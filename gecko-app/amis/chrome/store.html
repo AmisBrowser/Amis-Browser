@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -492,33 +492,33 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
     </svg>
-    <input id="q" type="search" placeholder="Поиск расширений..." autocomplete="off" spellcheck="false">
+    <input id="q" type="search" placeholder="Search extensions..." autocomplete="off" spellcheck="false">
   </label>
-  <button id="add-extension" class="add-button" type="button" title="Добавить своё расширение">+ Добавить расширение</button>
+  <button id="add-extension" class="add-button" type="button" title="Add your own extension">+ Add extension</button>
 </header>
 
 <main>
   <div class="chips" id="chips">
-    <button class="chip active" data-tag="all">Все</button>
-    <button class="chip" data-tag="privacy">Приватность</button>
-    <button class="chip" data-tag="password">Пароли</button>
+    <button class="chip active" data-tag="all">All</button>
+    <button class="chip" data-tag="privacy">Privacy</button>
+    <button class="chip" data-tag="password">Passwords</button>
     <button class="chip" data-tag="youtube">YouTube</button>
-    <button class="chip" data-tag="appearance">Оформление</button>
-    <button class="chip" data-tag="tools">Инструменты</button>
+    <button class="chip" data-tag="appearance">Appearance</button>
+    <button class="chip" data-tag="tools">Tools</button>
   </div>
 
   <div class="statusline">
-    <span id="status">Загрузка каталога...</span>
+    <span id="status">Loading catalog...</span>
     <span id="count"></span>
   </div>
 
   <section class="grid" id="grid" aria-live="polite">
-    <div class="loading"><b>Amis Store</b><br>Загрузка каталога расширений...</div>
+    <div class="loading"><b>Amis Store</b><br>Loading extension catalog...</div>
   </section>
 </main>
 
 <footer>
-  Каталог и XPI обслуживает Rust-бэкенд Amis. Расширения также доступны на
+  Catalog and XPI downloads are served by the Amis Rust backend. Extensions are also available on
   <a href="https://addons.mozilla.org/firefox/extensions/" target="_blank" rel="noreferrer">addons.mozilla.org</a>.
 </footer>
 
@@ -526,54 +526,53 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="add-title">
     <div class="modal-head">
       <div>
-        <div class="modal-title" id="add-title">Добавить расширение</div>
-        <div class="modal-sub">Одна кнопка — два пути: только для себя или в магазин.</div>
+        <div class="modal-title" id="add-title">Add extension</div>
+        <div class="modal-sub">One button, two paths: just for yourself or submit to the store.</div>
       </div>
-      <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть">×</button>
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">×</button>
     </div>
 
     <div class="mode-switch" id="mode-switch">
-      <button type="button" data-mode="self" class="active">Для себя</button>
-      <button type="button" data-mode="store">В магазин</button>
+      <button type="button" data-mode="self" class="active">For myself</button>
+      <button type="button" data-mode="store">Submit to store</button>
     </div>
 
     <section id="mode-self">
       <p class="note">
-        Вставьте <code>manifest.json</code> — бэкенд соберёт XPI, проверит его и установит
-        расширение. Если manifest ссылается на свои файлы (background/content scripts),
-        используйте готовый <code>.xpi</code> в режиме «В магазин».
+        Paste <code>manifest.json</code> — the backend will build an XPI, validate it and install
+        the extension. If the manifest references its own files (background/content scripts),
+        use a ready-made <code>.xpi</code> in "Submit to store" mode.
       </p>
       <label class="field">manifest.json
-        <textarea id="manifest" spellcheck="false" placeholder='{ "manifest_version": 2, "name": "Моё расширение", "version": "1.0", "description": "Что оно делает" }'></textarea>
+        <textarea id="manifest" spellcheck="false" placeholder='{ "manifest_version": 2, "name": "My extension", "version": "1.0", "description": "What it does" }'></textarea>
       </label>
       <div class="row">
-        <button id="install-self" class="primary" type="button">Установить для себя</button>
+        <button id="install-self" class="primary" type="button">Install for myself</button>
         <span id="self-status" class="status-note"></span>
       </div>
     </section>
 
     <section id="mode-store" hidden>
       <p class="note">
-        Загрузите <code>.xpi</code>/<code>.zip</code>, добавьте название и описание. Заявка
-        попадёт в очередь модерации; если в настройках задан
-        <code>moderation.endpoint</code>, она уйдёт на сервер.
+        Upload a <code>.xpi</code>/<code>.zip</code>, add a name and description. The submission
+        goes to the moderation queue; if <code>moderation.endpoint</code> is configured, it is sent to the server.
       </p>
-      <label class="field">Файл расширения (.xpi / .zip)
+      <label class="field">Extension file (.xpi / .zip)
         <input id="store-file" type="file" accept=".xpi,.zip,application/x-xpinstall,application/zip">
       </label>
-      <label class="field">Название
-        <input id="store-name" type="text" placeholder="Например, «Мой блокнот»">
+      <label class="field">Name
+        <input id="store-name" type="text" placeholder="For example, 'My notebook'">
       </label>
-      <label class="field">Описание
-        <textarea id="store-desc" placeholder="Что делает расширение, какие разрешения нужно и зачем."></textarea>
+      <label class="field">Description
+        <textarea id="store-desc" placeholder="What the extension does, which permissions it needs and why."></textarea>
       </label>
       <div class="row">
-        <button id="submit-store" class="primary" type="button">Отправить на проверку</button>
+        <button id="submit-store" class="primary" type="button">Submit for review</button>
         <span id="store-status" class="status-note"></span>
       </div>
     </section>
 
-    <p class="note" id="backend-note">Проверяю Rust-бэкенд...</p>
+    <p class="note" id="backend-note">Checking Rust backend...</p>
   </div>
 </div>
 

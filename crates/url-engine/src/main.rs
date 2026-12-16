@@ -2,8 +2,8 @@
 //!
 //! ```text
 //! omnibox example.com            -> https://example.com
-//! omnibox --clean "котики"        -> error (clean URL mode never searches)
-//! omnibox "котики"               -> https://www.google.com/search?q=...
+//! omnibox --clean "café"        -> error (clean URL mode never searches)
+//! omnibox "café"               -> https://www.google.com/search?q=...
 //! ```
 
 use std::process::ExitCode;

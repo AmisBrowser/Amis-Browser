@@ -35,7 +35,7 @@ fn write_xpi(path: &Path, manifest_text: &str) -> Result<(), String> {
 
 pub fn save_manifest(data_dir: &Path, manifest_text: &str) -> Result<Value, String> {
     if manifest_text.len() > 2 * 1024 * 1024 {
-        return Err("manifest.json слишком большой".to_string());
+        return Err("manifest.json is too large".to_string());
     }
     let (manifest, name, id) = normalize_manifest(manifest_text)?;
     let dir_name = custom_dir_name(&id);
@@ -156,25 +156,25 @@ pub fn submit(
 ) -> Result<Value, String> {
     let name = truncate_utf8(payload.name.trim(), 128);
     if name.is_empty() {
-        return Err("укажите название расширения".to_string());
+        return Err("extension name is required".to_string());
     }
     let description = truncate_utf8(payload.description.trim(), 4096);
     if description.len() < 10 {
-        return Err("описание должно быть не короче 10 символов".to_string());
+        return Err("description must be at least 10 characters".to_string());
     }
     let endpoint = endpoint.trim();
     if !endpoint.is_empty() && !is_public_https_url(endpoint) {
-        return Err("moderation.endpoint должен быть публичным HTTPS URL".to_string());
+        return Err("moderation.endpoint must be a public HTTPS URL".to_string());
     }
     let raw = strip_data_url(payload.data_base64.trim());
     if raw.len() > 128 * 1024 * 1024 {
-        return Err("файл больше 96 МБ".to_string());
+        return Err("file is larger than 96 MB".to_string());
     }
     let bytes = base64::engine::general_purpose::STANDARD
         .decode(raw)
         .map_err(|e| format!("base64: {e}"))?;
     if bytes.len() > 96 * 1024 * 1024 {
-        return Err("файл больше 96 МБ".to_string());
+        return Err("file is larger than 96 MB".to_string());
     }
     let info = manifest_from_bytes(&bytes)?;
     let sha256 = sha256_hex(&bytes);
@@ -188,7 +188,7 @@ pub fn submit(
     let dir = queue_root.join(&id);
     ensure_dir(&dir)?;
     std::fs::write(dir.join("extension.xpi"), &bytes)
-        .map_err(|e| format!("запись XPI: {e}"))?;
+        .map_err(|e| format!("writing XPI: {e}"))?;
 
     let filename = if payload.filename.trim().is_empty() {
         format!("{}.xpi", safe_name(&info.name))
@@ -296,7 +296,7 @@ pub fn list_queue(data_dir: &Path) -> Result<Value, String> {
 
 pub fn set_status(data_dir: &Path, id: &str, status: &str) -> Result<Value, String> {
     if !matches!(status, "pending" | "approved" | "rejected") {
-        return Err("status: pending, approved или rejected".to_string());
+        return Err("status must be pending, approved, or rejected".to_string());
     }
     let parts: Vec<&str> = id.split('-').collect();
     let valid_id = parts.len() == 3
@@ -307,11 +307,11 @@ pub fn set_status(data_dir: &Path, id: &str, status: &str) -> Result<Value, Stri
         && parts[2].len() == 8
         && parts[2].chars().all(|ch| ch.is_ascii_hexdigit());
     if !valid_id {
-        return Err("некорректный id заявки".to_string());
+        return Err("invalid submission id".to_string());
     }
     let dir = data_dir.join("moderation").join(id);
     let path = dir.join("submission.json");
-    let text = std::fs::read_to_string(&path).map_err(|e| format!("заявка не найдена: {e}"))?;
+    let text = std::fs::read_to_string(&path).map_err(|e| format!("submission not found: {e}"))?;
     let mut value: Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
     value["status"] = json!(status);
     value["reviewed_at"] = json!(now_iso());

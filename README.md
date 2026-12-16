@@ -1,125 +1,126 @@
 # Amis Browser
 
-> Канонический репозиторий: <https://github.com/AmisBrowser/Amis-Browser>
+> Canonical repository: <https://github.com/AmisBrowser/Amis-Browser>
 
-Amis Browser — экспериментальный браузер на движке Gecko/Firefox с собственной
-оболочкой (shell) и Rust-backend'ом для локальных функций: каталог расширений,
-проверка и установка XPI, SQLite-настройки, история, закладки и adblock.
+Amis Browser is an experimental browser built on Gecko/Firefox with a custom
+shell and a local Rust backend for extension catalog, XPI validation/install,
+SQLite settings, history, bookmarks, and adblock.
 
-> **Статус: Alpha / DEV PREVIEW**
+> **Status: Alpha / DEV PREVIEW**
 >
-> Это не security-hardened браузер и не замена Firefox. В preview-сборке
-> отключён многопроцессный режим Gecko, поэтому веб-страницы работают в том же
-> процессе, что и оболочка, **без sandbox**. Не используйте сборку для работы с
-> важными аккаунтами, банковскими данными и другими чувствительными сайтами.
-> Подробности и ограничения: [SECURITY.md](SECURITY.md).
+> This is not a security-hardened browser and not a Firefox replacement. The
+> preview build runs Gecko in single-process mode, so web pages share the shell
+> process and are **not sandboxed**. Do not use it for sensitive accounts,
+> banking, or other high-value browsing. Details and limitations:
+> [SECURITY.md](SECURITY.md).
 
-## Что уже работает
+## What works
 
-- Запускается **ровно одно** окно браузера (единственный создатель окна —
-  `AmisContentHandler`; `toolkit.defaultChromeURI` не используется).
-- Вкладки, адресная строка, кнопки назад/вперёд/обновить, поиск, DEV PREVIEW badge.
-- F11 — полноэкранный режим, Ctrl+L — адресная строка, Ctrl+R — обновление,
-  Ctrl+Shift+Enter — «чистый» URL без поиска.
-- Магазин расширений: каталог AMO, загрузка XPI через Rust-backend, проверка
-  манифеста и ZIP, установка подписанных расширений.
-- Пользовательские (неподписанные) расширения: постоянная установка запрещена по
-  умолчанию (`xpinstall.signatures.required=true`); временная установка возможна
-  только после явного подтверждения и действует до перезапуска.
-- Локальный backend: `127.0.0.1`, эфемерный порт на каждый запуск, bearer-token
-  только в памяти и в окружении дочернего процесса, без записи токена на диск.
-- Нет телеметрии, studies, sponsored content и собственного updater'а.
+- Exactly one browser window on launch. `AmisContentHandler` is the only window
+  creator; `toolkit.defaultChromeURI` is deliberately not set.
+- Tabs, address bar, back/forward/reload, search, DEV PREVIEW badge.
+- F11 fullscreen, Ctrl+L address bar, Ctrl+R reload, Ctrl+Shift+Enter strict URL.
+- English-only user interface. There are no locale packs and no Russian UI
+  strings in the browser shell or backend.
+- Extension store: AMO catalog, XPI download through the Rust backend, manifest
+  and ZIP validation, signed extension installs.
+- Custom unsigned extensions are blocked by default
+  (`xpinstall.signatures.required=true`). Temporary install is possible only
+  after an explicit confirmation and lasts until restart.
+- Local backend on `127.0.0.1`, ephemeral per-launch port, bearer token kept in
+  memory and the child process environment (never written to disk).
+- No telemetry, studies, sponsored content, or custom updater.
 
-## Требования
+## Requirements
 
 - Windows 10/11 x64.
-- Для сборки Gecko: MozillaBuild, Visual Studio Build Tools (MSVC), Python 3.12,
-  Rust, ~40 ГБ свободного места. Точные версии и пути — в
+- To build Gecko: MozillaBuild, Visual Studio Build Tools (MSVC), Python 3.12,
+  Rust, and about 40 GB of free disk space. Exact versions and paths:
   [docs/BUILD.md](docs/BUILD.md).
-- Для сборки только Rust-частей: Rust stable и MSVC linker.
+- To build only the Rust parts: Rust stable and the MSVC linker.
 
-## Быстрая сборка
+## Quick build
 
 ```powershell
 # 1. Rust backend + portable launcher
 cargo build --release -p amis-backend
 cargo build --release -p amis-portable
 
-# 2. Скопировать исходники приложения в дерево Gecko
+# 2. Copy the application sources into the Gecko tree
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-app.ps1
 
-# 3. Собрать Gecko-приложение (долго; нужен подготовленный obj-amis)
+# 3. Build the Gecko application (slow; requires a prepared obj-amis)
 cd F:\gecko\firefox
 cmd /c "mach.cmd build"
 
-# 4. Упаковать portable
+# 4. Package the portable build
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\make-portable.ps1
 ```
 
-Подробно: [docs/BUILD.md](docs/BUILD.md) и [docs/RELEASE.md](docs/RELEASE.md).
+Details: [docs/BUILD.md](docs/BUILD.md) and [docs/RELEASE.md](docs/RELEASE.md).
 
-## Запуск
+## Run
 
 ```powershell
 F:\gecko\AmisBrowser.exe
 ```
 
-Portable-лаунчер распаковывает payload в
-`%LOCALAPPDATA%\AmisBrowser\app-<build-id>` и запускает `amis.exe` без окна
-консоли. Профиль по умолчанию: `%APPDATA%\Amis\Amis\Profiles\...`.
+The portable launcher extracts the payload to
+`%LOCALAPPDATA%\AmisBrowser\app-<build-id>` and starts `amis.exe` without a
+console window. The default profile lives in
+`%APPDATA%\Amis\Amis\Profiles\...`.
 
-Для отладки можно запустить `dist\bin\amis.exe` напрямую — тогда окно консоли
-останется видимым, а логи backend'а будут доступны в консоли.
+For debugging, you can run `dist\bin\amis.exe` directly. The console window
+stays visible and backend logs are available in the console.
 
-## Структура репозитория
+## Repository layout
 
 ```text
 crates/
-  amis-backend/     Rust backend: HTTP/JSON на loopback, store, XPI, SQLite, adblock
-  portable/         Portable-лаунчер (payload + извлечение + запуск без консоли)
-  url-engine/       Небольшой Rust-модуль нормализации URL (экспериментальный)
+  amis-backend/     Rust backend: loopback HTTP/JSON, store, XPI, SQLite, adblock
+  portable/         Portable launcher (payload extraction, console-free start)
+  url-engine/       Small Rust URL normalization module (experimental)
 gecko-app/
-  amis/             Исходники приложения Gecko: app, chrome, components, branding
-  mozconfig         Конфигурация сборки
-scripts/            Сборка, синхронизация, упаковка, проверка окружения
-docs/               Архитектура, сборка, релиз, приватность
-assets/             Иконки и изображения
-ui/                 Экспериментальные userChrome-стили (не входят в сборку)
+  amis/             Gecko application sources: app, chrome, components, branding
+  mozconfig         Build configuration
+scripts/            Build, sync, packaging, and environment checks
+docs/               Architecture, build, release, privacy
+assets/             Icons and images
+ui/                 Experimental userChrome styles (not part of the build)
 ```
 
-## Безопасность
+## Security
 
-Кратко:
+Summary:
 
-- Backend слушает только `127.0.0.1`, проверяет точный `Host`, `Origin` и
-  bearer-token; токен генерируется CSPRNG и не попадает в файлы.
-- Для каждого запуска — отдельный процесс backend'а на эфемерном порту; файл
-  `instance-<pid>-<random>.port` содержит только порт, PID и время старта.
-- Загрузки XPI ограничены по размеру, проверяются ZIP-пути и распакованный
-  размер; манифест читается с жёстким лимитом.
-- Неподписанные расширения по умолчанию запрещены. Временная установка требует
-  подтверждения пользователя.
-- **Ограничение preview:** e10s/sandbox отключены, потому что в минимальном
-  лаунчере нет Windows sandbox broker. Это осознанный компромисс ради
-  работающего Alpha; см. [SECURITY.md](SECURITY.md).
+- The backend listens only on `127.0.0.1`, checks the exact `Host` and `Origin`,
+  and requires a bearer token. The token is generated with a CSPRNG and is never
+  written to disk.
+- Each launch gets a separate backend process on an ephemeral port. The
+  `instance-<pid>-<random>.port` file contains only the port, PID, and start
+  time.
+- XPI downloads are size-capped; ZIP paths, entry counts, and unpacked sizes are
+  validated; manifest reads are bounded.
+- Unsigned permanent installs are disabled by default. Temporary installs
+  require explicit user confirmation.
+- **Preview limitation:** e10s and sandboxing are disabled because the minimal
+  launcher does not ship the Windows sandbox broker. This is a deliberate
+  trade-off to keep the Alpha working; see [SECURITY.md](SECURITY.md).
 
-Если вы нашли уязвимость, не открывайте публичный issue с эксплойтом. Контакты и
-правила — в [SECURITY.md](SECURITY.md).
+If you find a vulnerability, do not open a public issue with an exploit.
+Contacts and rules are in [SECURITY.md](SECURITY.md).
 
-## Лицензия и сторонние компоненты
+## License and third-party components
 
-- Собственный код проекта: MPL-2.0, полный текст — [LICENSE](LICENSE).
-- Gecko/Firefox: MPL-2.0 и другие лицензии Mozilla; см. [NOTICE.txt](NOTICE.txt).
-- Rust-зависимости: список — [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt),
-  лицензии — [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md),
-  точные версии — [Cargo.lock](Cargo.lock).
-- Ревизия Gecko и локальные патчи: [GECKO_REVISION.txt](GECKO_REVISION.txt),
-  полный манифест — [docs/GECKO_PATCHES.md](docs/GECKO_PATCHES.md).
-- Приватность: [docs/PRIVACY.md](docs/PRIVACY.md).
-- Сборка и релиз: [docs/BUILD.md](docs/BUILD.md),
+- Project code: MPL-2.0; full text in [LICENSE](LICENSE).
+- Gecko/Firefox: MPL-2.0 and other Mozilla licenses; see [NOTICE.txt](NOTICE.txt).
+- Rust dependencies: see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt);
+  licenses are in [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md);
+  exact versions are in [Cargo.lock](Cargo.lock).
+- Gecko revision and local patches: [GECKO_REVISION.txt](GECKO_REVISION.txt);
+  full manifest: [docs/GECKO_PATCHES.md](docs/GECKO_PATCHES.md).
+- Privacy: [docs/PRIVACY.md](docs/PRIVACY.md).
+- Build and release: [docs/BUILD.md](docs/BUILD.md),
   [docs/RELEASE.md](docs/RELEASE.md).
-- Подпись кода (пока не подключена; релизы unsigned): [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).
-
-## English
-
-See [README.en.md](README.en.md).
+- Code signing is not enabled yet; releases are unsigned. See
+  [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).

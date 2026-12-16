@@ -53,7 +53,7 @@ Authenticode-подпись portable launcher/бинарников — отде�
 
 ## Чеклист артефактов репозитория
 
-- `README.md` / `README.en.md`
+- `README.md` (English, default)
 - `LICENSE` (MPL-2.0)
 - `NOTICE.txt`
 - `THIRD_PARTY_NOTICES.txt`

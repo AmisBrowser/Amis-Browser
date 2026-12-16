@@ -87,7 +87,7 @@ impl Adblock {
 
     pub fn rebuild(&mut self, rules: String) -> Result<(), String> {
         if rules.len() > MAX_RULES_BYTES {
-            return Err("набор правил слишком большой".to_string());
+            return Err("rule set is too large".to_string());
         }
         self.engine = adblock::Engine::new_with_list_text(rules.clone());
         self.rules = rules;
@@ -97,11 +97,11 @@ impl Adblock {
 
     pub fn append(&mut self, extra: &str) -> Result<Value, String> {
         if extra.len() > 2 * 1024 * 1024 {
-            return Err("слишком много правил за один раз".to_string());
+            return Err("too many rules at once".to_string());
         }
         let mut rules = self.rules.clone();
         if rules.len().saturating_add(extra.len()).saturating_add(2) > MAX_RULES_BYTES {
-            return Err("набор правил слишком большой".to_string());
+            return Err("rule set is too large".to_string());
         }
         if !rules.ends_with('\n') {
             rules.push('\n');
@@ -166,7 +166,7 @@ impl Adblock {
                 .read_to_end(&mut bytes)
                 .map_err(|e| format!("{name}: {e}"))?;
             if bytes.len() >= MAX_RULES_BYTES / 2 {
-                return Err(format!("{name}: список слишком большой"));
+                return Err(format!("{name}: list is too large"));
             }
             let text = String::from_utf8_lossy(&bytes).into_owned();
             stats.push(json!({ "name": name, "bytes": text.len() }));

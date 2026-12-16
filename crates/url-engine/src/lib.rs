@@ -280,16 +280,16 @@ mod tests {
 
     #[test]
     fn clean_url_never_searches() {
-        assert!(clean("котики").is_err());
+        assert!(clean("café").is_err());
         assert!(clean("hello world").is_err());
     }
 
     #[test]
     fn normal_mode_searches_non_urls() {
-        let url = normal("котики").unwrap();
+        let url = normal("café").unwrap();
         assert!(url.starts_with("https://www.google.com/search?q="));
         assert!(!url.contains(' '));
-        assert!(url.contains("%D0%BA")); // 'к' in UTF-8
+        assert!(url.contains("%C3%A9")); // 'é' in UTF-8
     }
 
     #[test]

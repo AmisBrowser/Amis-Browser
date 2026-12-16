@@ -291,7 +291,7 @@ fn report_error(error: &str) {
     }
 
     let message = format!(
-        "Не удалось запустить Amis Browser.\n\n{error}\n\nПодробности: {}",
+        "Failed to start Amis Browser.\n\n{error}\n\nDetails: {}",
         log_path.display()
     );
     show_message(&message);

@@ -67,7 +67,7 @@ pref("browser.display.foreground_color", "#eef0ff");
 pref("extensions.webextensions.enabled", true);
 pref("extensions.autoDisableScopes", 0);
 pref("extensions.enabledScopes", 15);
-// Custom unsigned extensions (store -> «Добавить расширение» -> «Для себя»).
+// Custom unsigned extensions (Store -> "Add extension" -> "For myself").
 // The user pastes the manifest and explicitly installs it. Signed AMO XPIs are
 // still verified by Gecko; temporary installs work even without this pref.
 // Release default: require signed extensions. For local development/testing,

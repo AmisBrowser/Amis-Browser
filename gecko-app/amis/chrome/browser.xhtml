@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- Amis Browser shell: our own chrome on top of Gecko. -->
-<html id="main-window"
+<html id="main-window" lang="en"
       xmlns="http://www.w3.org/1999/xhtml"
       windowtype="navigator:browser"
       sizemode="normal"
@@ -18,15 +18,15 @@
   <div id="amis-root">
     <div id="toolbar-area">
       <div id="tabstrip">
-        <button id="new-tab" title="Новая вкладка" aria-label="Новая вкладка">+</button>
+        <button id="new-tab" title="New tab" aria-label="New tab">+</button>
       </div>
       <div id="navbar">
-        <button id="back" class="nav-button" title="Назад" disabled="disabled">‹</button>
-        <button id="forward" class="nav-button" title="Вперёд" disabled="disabled">›</button>
-        <button id="reload" class="nav-button" title="Обновить (Ctrl+R)">↻</button>
-        <button id="store-button" class="nav-button" title="Магазин расширений" aria-label="Магазин расширений">▦</button>
+        <button id="back" class="nav-button" title="Back" disabled="disabled">‹</button>
+        <button id="forward" class="nav-button" title="Forward" disabled="disabled">›</button>
+        <button id="reload" class="nav-button" title="Reload (Ctrl+R)">↻</button>
+        <button id="store-button" class="nav-button" title="Extension Store" aria-label="Extension Store">▦</button>
         <input id="urlbar-input" type="text"
-               placeholder="Поиск или адрес  (Ctrl+Shift+Enter = чистый URL)"
+               placeholder="Search or address  (Ctrl+Shift+Enter = strict URL)"
                autocomplete="off" spellcheck="false"/>
         <span id="dev-preview-badge" title="Dev preview: not a security-hardened release">DEV PREVIEW</span>
       </div>

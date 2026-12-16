@@ -167,7 +167,7 @@ function makeProgressListener(tab) {
   };
 }
 
-function createTab(url = "about:blank", title = "Новая вкладка", inProcess = false, nav = { fromContent: false, principal: null }) {
+function createTab(url = "about:blank", title = "New Tab", inProcess = false, nav = { fromContent: false, principal: null }) {
   const browser = document.createXULElement("browser");
   browser.setAttribute("type", "content");
   browser.setAttribute("message", "true");
@@ -191,7 +191,7 @@ function createTab(url = "about:blank", title = "Новая вкладка", inP
   const close = document.createElement("button");
   close.className = "close";
   close.textContent = "×";
-  close.title = "Закрыть";
+  close.title = "Close";
 
   element.append(label, close);
 
@@ -309,7 +309,7 @@ storeButton.addEventListener("click", () => {
     activateTab(existing);
     return;
   }
-  createTab(STORE_URL, "Магазин расширений", true);
+  createTab(STORE_URL, "Extension Store", true);
 });
 
 // Fullscreen (F11). Kept here rather than inline in browser.xhtml because the
@@ -383,11 +383,11 @@ function amisPermissionLines(permissions) {
   try {
     if (Array.isArray(permissions.origins) && permissions.origins.length) {
       const shown = permissions.origins.slice(0, 6).join(", ");
-      lines.push("Доступ к сайтам: " + shown + (permissions.origins.length > 6 ? " …" : ""));
+      lines.push("Site access: " + shown + (permissions.origins.length > 6 ? " …" : ""));
     }
     if (Array.isArray(permissions.permissions) && permissions.permissions.length) {
       const shown = permissions.permissions.slice(0, 10).join(", ");
-      lines.push("Возможности: " + shown + (permissions.permissions.length > 10 ? " …" : ""));
+      lines.push("Permissions: " + shown + (permissions.permissions.length > 10 ? " …" : ""));
     }
   } catch (_) {}
   return lines;
@@ -401,8 +401,8 @@ try {
         if (topic === "webextension-permission-prompt") {
           const info = data.info || data;
           const addon = info.addon || {};
-          const name = addon.name || "расширение";
-          let text = "Установить расширение «" + name + "»?";
+          const name = addon.name || "extension";
+          let text = "Install extension \"" + name + "\"?";
           const lines = amisPermissionLines(info.permissions || {});
           if (lines.length) text += "\n\n" + lines.join("\n");
           if (amisConfirmInstall(text)) info.resolve();
@@ -412,8 +412,8 @@ try {
         if (topic === "addon-install-confirmation") {
           const install = (data.installs && data.installs[0]) || data;
           const addon = install.addon || {};
-          const name = addon.name || "расширение";
-          if (amisConfirmInstall("Установить расширение «" + name + "»?")) install.install();
+          const name = addon.name || "extension";
+          if (amisConfirmInstall("Install extension \"" + name + "\"?")) install.install();
           else install.cancel();
         }
       } catch (error) {
@@ -616,7 +616,7 @@ AmisBrowserDOMWindow.prototype = {
         navigateFromContent(activeTab.browser, spec, aTriggeringPrincipal);
         return activeTab.browser.contentWindow;
       }
-      const tab = createTab(spec, "Новая вкладка", false, { fromContent: true, principal: aTriggeringPrincipal || null });
+      const tab = createTab(spec, "New Tab", false, { fromContent: true, principal: aTriggeringPrincipal || null });
       return tab.browser?.contentWindow || null;
     } catch (e) {
       console.error("Amis: openURI", e);
@@ -630,7 +630,7 @@ AmisBrowserDOMWindow.prototype = {
       const spec = aURI?.spec || "about:blank";
       const principal = args[4] || null;
       // Navigation is performed by Gecko using the provided triggering principal.
-      const tab = createTab(spec, "Новая вкладка", false, { fromContent: true, principal });
+      const tab = createTab(spec, "New Tab", false, { fromContent: true, principal });
       return tab.browser?.contentWindow || null;
     } catch (e) {
       console.error("Amis: createContentWindow", e);
@@ -647,7 +647,7 @@ AmisBrowserDOMWindow.prototype = {
         navigateFromContent(activeTab.browser, spec, principal);
         return activeTab.browser.contentWindow;
       }
-      const tab = createTab(spec, "Новая вкладка", false, { fromContent: true, principal });
+      const tab = createTab(spec, "New Tab", false, { fromContent: true, principal });
       return tab.browser?.contentWindow || null;
     } catch (e) {
       console.error("Amis: openURIInFrame", e);
@@ -676,7 +676,7 @@ try {
   mm.loadFrameScript("chrome://amis/content/amis-content.js", true);
   mm.addMessageListener("Amis:MiddleClickLink", (msg) => {
     const href = msg?.data?.href;
-    if (href && isAllowedContentURL(href)) createTab(href, "Новая вкладка", false, { fromContent: true, principal: null });
+    if (href && isAllowedContentURL(href)) createTab(href, "New Tab", false, { fromContent: true, principal: null });
   });
   mm.addMessageListener("Amis:MouseNav", (msg) => {
     const dir = msg?.data?.dir;

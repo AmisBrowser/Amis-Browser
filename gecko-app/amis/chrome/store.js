@@ -18,21 +18,21 @@
   // Curated, always-available catalog. Works with no network and no backend:
   // the store is never empty, and every card installs a signed AMO XPI.
   const CATALOG = [
-    { slug: "ublock-origin", name: "uBlock Origin", summary: "Наконец-то, быстрый и эффективный блокировщик для браузеров.", author: "Raymond Hill", rating: 4.8, users: 11913256, tags: ["privacy"] },
-    { slug: "privacy-badger17", name: "Privacy Badger", summary: "Автоматически учится блокировать скрытые трекеры. Сделан EFF.", author: "EFF Technologists", rating: 4.8, users: 1990338, tags: ["privacy"] },
-    { slug: "darkreader", name: "Dark Reader", summary: "Тёмная тема для каждого сайта. Берегите зрение при ночном просмотре.", author: "Dark Reader Ltd", rating: 4.5, users: 1398985, tags: ["appearance"] },
-    { slug: "bitwarden-password-manager", name: "Bitwarden", summary: "Безопасный и бесплатный менеджер паролей для всех устройств.", author: "Bitwarden Inc.", rating: 4.6, users: 1085208, tags: ["password"] },
-    { slug: "video-downloadhelper", name: "Video DownloadHelper", summary: "Скачивайте видео из интернета. Просто, умно и без слежки.", author: "vdh", rating: 4.3, users: 1906232, tags: ["tools", "youtube"] },
-    { slug: "sponsorblock", name: "SponsorBlock", summary: "Пропускает спонсорские вставки в видео на YouTube.", author: "Ajay (SponsorBlock)", rating: 4.8, users: 840264, tags: ["youtube"] },
-    { slug: "tampermonkey", name: "Tampermonkey", summary: "Самый популярный менеджер пользовательских скриптов.", author: "Jan Biniok", rating: 4.7, users: 861626, tags: ["tools"] },
-    { slug: "enhancer-for-youtube", name: "Enhancer for YouTube", summary: "Больше удобства и контроля при просмотре YouTube.", author: "Max RF", rating: 4.7, users: 630817, tags: ["youtube"] },
-    { slug: "grammarly-1", name: "Grammarly", summary: "ИИ-помощник для письма: грамматика, стиль и генерация текста.", author: "Grammarly", rating: 4.1, users: 540978, tags: ["tools"] },
-    { slug: "clearurls", name: "ClearURLs", summary: "Автоматически удаляет трекинговые параметры из ссылок.", author: "Kevin", rating: 4.2, users: 516342, tags: ["privacy"] },
-    { slug: "lastpass-password-manager", name: "LastPass", summary: "Хранение паролей и безопасный доступ с любого устройства.", author: "LastPass", rating: 3.7, users: 398237, tags: ["password"] },
-    { slug: "decentraleyes", name: "Decentraleyes", summary: "Защищает от отслеживания через централизованные CDN.", author: "Thomas Rientjes", rating: 4.8, users: 251760, tags: ["privacy"] },
-    { slug: "violentmonkey", name: "Violentmonkey", summary: "Поддержка пользовательских скриптов (userscripts) с открытым кодом.", author: "Gerald", rating: 4.7, users: 221342, tags: ["tools"] },
-    { slug: "cookie-autodelete", name: "Cookie AutoDelete", summary: "Удаляет куки закрытых вкладок, сохраняя доверенные сайты.", author: "CAD Team", rating: 4.5, users: 159496, tags: ["privacy"] },
-    { slug: "tabliss", name: "Tabliss", summary: "Красивая страница новой вкладки с настраиваемыми фонами и виджетами.", author: "tabliss.io", rating: 4.6, users: 76618, tags: ["appearance"] },
+    { slug: "ublock-origin", name: "uBlock Origin", summary: "Finally, a fast and efficient blocker for browsers.", author: "Raymond Hill", rating: 4.8, users: 11913256, tags: ["privacy"] },
+    { slug: "privacy-badger17", name: "Privacy Badger", summary: "Automatically learns to block hidden trackers. Made by EFF.", author: "EFF Technologists", rating: 4.8, users: 1990338, tags: ["privacy"] },
+    { slug: "darkreader", name: "Dark Reader", summary: "Dark theme for every website. Protect your eyes at night.", author: "Dark Reader Ltd", rating: 4.5, users: 1398985, tags: ["appearance"] },
+    { slug: "bitwarden-password-manager", name: "Bitwarden", summary: "A secure and free password manager for all your devices.", author: "Bitwarden Inc.", rating: 4.6, users: 1085208, tags: ["password"] },
+    { slug: "video-downloadhelper", name: "Video DownloadHelper", summary: "Download videos from the web. Simple, smart and private.", author: "vdh", rating: 4.3, users: 1906232, tags: ["tools", "youtube"] },
+    { slug: "sponsorblock", name: "SponsorBlock", summary: "Skips sponsor segments in YouTube videos.", author: "Ajay (SponsorBlock)", rating: 4.8, users: 840264, tags: ["youtube"] },
+    { slug: "tampermonkey", name: "Tampermonkey", summary: "The most popular userscript manager.", author: "Jan Biniok", rating: 4.7, users: 861626, tags: ["tools"] },
+    { slug: "enhancer-for-youtube", name: "Enhancer for YouTube", summary: "More convenience and control when watching YouTube.", author: "Max RF", rating: 4.7, users: 630817, tags: ["youtube"] },
+    { slug: "grammarly-1", name: "Grammarly", summary: "AI writing assistant: grammar, style and text generation.", author: "Grammarly", rating: 4.1, users: 540978, tags: ["tools"] },
+    { slug: "clearurls", name: "ClearURLs", summary: "Automatically removes tracking parameters from links.", author: "Kevin", rating: 4.2, users: 516342, tags: ["privacy"] },
+    { slug: "lastpass-password-manager", name: "LastPass", summary: "Password storage and secure access from any device.", author: "LastPass", rating: 3.7, users: 398237, tags: ["password"] },
+    { slug: "decentraleyes", name: "Decentraleyes", summary: "Protects against tracking through centralized CDNs.", author: "Thomas Rientjes", rating: 4.8, users: 251760, tags: ["privacy"] },
+    { slug: "violentmonkey", name: "Violentmonkey", summary: "Open-source userscript support.", author: "Gerald", rating: 4.7, users: 221342, tags: ["tools"] },
+    { slug: "cookie-autodelete", name: "Cookie AutoDelete", summary: "Deletes cookies from closed tabs while keeping trusted sites.", author: "CAD Team", rating: 4.5, users: 159496, tags: ["privacy"] },
+    { slug: "tabliss", name: "Tabliss", summary: "A beautiful new tab page with customizable backgrounds and widgets.", author: "tabliss.io", rating: 4.6, users: 76618, tags: ["appearance"] },
   ];
 
   const grid = document.getElementById("grid");
@@ -170,12 +170,12 @@
     if (!backendNote) return;
     if (backend) {
       backendNote.textContent =
-        "Rust-бэкенд подключён (" + backend.replace("http://", "") +
-        "): каталог, XPI, проверка и очередь модерации.";
+        "Rust backend connected (" + backend.replace("http://", "") +
+        "): catalog, XPI, validation and moderation queue.";
     } else {
       backendNote.textContent =
-        "Rust-бэкенд не запущен: каталог Mozilla работает напрямую, а установка " +
-        "из файла и отправка в магазин доступны только через бэкенд.";
+        "Rust backend is not running: the Mozilla catalog works directly, but file " +
+        "installation and store submissions require the backend.";
     }
   }
 
@@ -212,8 +212,8 @@
 
   function formatUsers(users) {
     const u = Number(users) || 0;
-    if (u >= 1000000) return (u / 1000000).toFixed(1).replace(".", ",") + " млн";
-    if (u >= 1000) return Math.round(u / 1000) + " тыс";
+    if (u >= 1000000) return (u / 1000000).toFixed(1) + "M";
+    if (u >= 1000) return Math.round(u / 1000) + "K";
     return String(u);
   }
 
@@ -224,8 +224,8 @@
   function normalize(addon) {
     return {
       slug: String(addon.slug || ""),
-      name: String(addon.name || addon.slug || "Без названия"),
-      summary: String(addon.summary || "Без описания."),
+      name: String(addon.name || addon.slug || "Untitled"),
+      summary: String(addon.summary || "No description."),
       author: String(addon.author || "Mozilla Add-ons"),
       rating: addon.rating == null || !isFinite(addon.rating) ? null : Number(addon.rating),
       users: Number(addon.users) || 0,
@@ -245,12 +245,12 @@
             '<div class="author">' + esc(addon.author || "Mozilla Add-ons") + "</div>" +
           "</div>" +
         "</div>" +
-        '<p class="summary">' + esc(addon.summary || "Без описания.") + "</p>" +
+        '<p class="summary">' + esc(addon.summary || "No description.") + "</p>" +
         '<div class="meta">' +
           "<span>★ <b>" + esc(formatRating(addon.rating)) + "</b></span>" +
           "<span>👥 <b>" + esc(formatUsers(addon.users)) + "</b></span>" +
         "</div>" +
-        '<a class="install" href="#" role="button" data-slug="' + esc(addon.slug) + '">Установить</a>' +
+        '<a class="install" href="#" role="button" data-slug="' + esc(addon.slug) + '">Install</a>' +
       "</article>"
     );
   }
@@ -262,9 +262,7 @@
   function setCount(items) {
     if (!countEl) return;
     const n = items.length;
-    const word = n % 10 === 1 && n % 100 !== 11 ? "расширение"
-      : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "расширения"
-      : "расширений";
+    const word = n === 1 ? "extension" : "extensions";
     countEl.textContent = n + " " + word;
   }
 
@@ -273,7 +271,7 @@
     setStatus(message);
     setCount(items);
     if (!items.length) {
-      grid.innerHTML = '<div class="empty">Ничего не найдено.<br>Попробуйте другой запрос или категорию.</div>';
+      grid.innerHTML = '<div class="empty">Nothing found.<br>Try another query or category.</div>';
       return;
     }
     grid.innerHTML = items.map(card).join("");
@@ -297,13 +295,13 @@
   function renderLocal(query, tag) {
     const items = localFilter(query, tag);
     const isSearch = String(query || "").trim().length > 0;
-    render(items, isSearch ? "Совпадения в каталоге Amis Store" : "Популярные расширения");
+    render(items, isSearch ? "Matches in the Amis Store catalog" : "Popular extensions");
   }
 
   function pickLocalized(value) {
     if (!value) return "";
     if (typeof value === "string") return value;
-    return value.ru || value["en-US"] || Object.values(value)[0] || "";
+    return value["en-US"] || value.en || Object.values(value)[0] || "";
   }
 
   function fromApi(addon) {
@@ -325,7 +323,7 @@
         type: "extension",
         page_size: "36",
         sort: "users",
-        lang: "ru",
+        lang: "en-US",
       });
       const response = await fetch(API + "?" + params.toString(), { credentials: "omit" });
       if (!response.ok) throw new Error("HTTP " + response.status);
@@ -336,13 +334,13 @@
         .filter(function (addon) { return addon.slug && addon.name; })
         .sort(byUsers);
       if (!items.length) {
-        render([], "В каталоге Mozilla ничего не найдено по запросу «" + query + "»");
+        render([], "Nothing found for \"" + query + "\"");
       } else {
-        render(items, "Результаты поиска по каталогу Mozilla");
+        render(items, "Search results from the Mozilla catalog");
       }
     } catch (error) {
       if (seq !== requestSeq) return;
-      setStatus("Каталог Mozilla недоступен — показаны совпадения в Amis Store");
+      setStatus("Mozilla catalog unavailable — showing matches from the Amis Store");
     }
   }
 
@@ -357,11 +355,11 @@
         if (seq !== requestSeq) return;
         const items = (data.items || []).map(normalize);
         if (!items.length) {
-          render([], "Ничего не найдено по запросу «" + query + "»");
+          render([], "Nothing found for \"" + query + "\"");
         } else {
           render(items, data.cached
-            ? "Кэш Rust-бэкенда: результаты Mozilla"
-            : "Rust-бэкенд: результаты Mozilla");
+            ? "Rust backend cache: Mozilla results"
+            : "Rust backend: Mozilla results");
         }
         return;
       } catch (error) {
@@ -421,10 +419,10 @@
         onInstallEnded: function () { resolve(install); },
         onInstallFailed: function () {
           const detail = install.errorMessage ||
-            (install.error != null ? "код " + install.error : "");
-          reject(new Error("установка не удалась" + (detail ? ": " + detail : "")));
+            (install.error != null ? "code " + install.error : "");
+          reject(new Error("install failed" + (detail ? ": " + detail : "")));
         },
-        onInstallCancelled: function () { reject(new Error("установка отменена")); },
+        onInstallCancelled: function () { reject(new Error("install cancelled")); },
       });
       install.install();
     });
@@ -464,7 +462,7 @@
     if (button.dataset.busy) return;
     button.dataset.busy = "loading";
     const old = button.textContent;
-    button.textContent = "Скачивание...";
+    button.textContent = "Downloading...";
     try {
       await backendCheck;
       let file = null;
@@ -478,23 +476,23 @@
           file = info.file;
           const name = info.manifest && info.manifest.name ? info.manifest.name : slug;
           const version = info.manifest && info.manifest.version ? " " + info.manifest.version : "";
-          setStatus("Rust проверил XPI: " + name + version);
+          setStatus("Rust validated XPI: " + name + version);
         } catch (backendError) {
-          setStatus("Бэкенд не подготовил XPI — ставлю напрямую с addons.mozilla.org");
+          setStatus("Backend did not prepare an XPI — installing directly from addons.mozilla.org");
         }
       }
-      button.textContent = "Установка...";
+      button.textContent = "Installing...";
       if (file) {
         await installXpi(file);
       }
       else await installRemote(installUrl(slug));
       button.dataset.busy = "done";
-      button.textContent = "Установлено";
-      setStatus("Расширение установлено");
+      button.textContent = "Installed";
+      setStatus("Extension installed");
     } catch (error) {
       delete button.dataset.busy;
       button.textContent = old;
-      setStatus("Не удалось установить: " + (error && error.message ? error.message : error));
+      setStatus("Install failed: " + (error && error.message ? error.message : error));
     }
   }
 
@@ -550,46 +548,46 @@
   installSelfButton.addEventListener("click", async function () {
     const text = manifestInput.value.trim();
     if (!text) {
-      setNote(selfStatusEl, "Вставьте manifest.json", "err");
+      setNote(selfStatusEl, "Paste manifest.json", "err");
       return;
     }
     try {
       JSON.parse(text);
     } catch (error) {
-      setNote(selfStatusEl, "Это не валидный JSON: " + error.message, "err");
+      setNote(selfStatusEl, "Invalid JSON: " + error.message, "err");
       return;
     }
     installSelfButton.disabled = true;
-    setNote(selfStatusEl, "Собираю XPI...");
+    setNote(selfStatusEl, "Building XPI...");
     try {
       const info = await api("/custom", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ manifest: text }),
       });
-      setNote(selfStatusEl, "Устанавливаю...");
+      setNote(selfStatusEl, "Installing...");
       try {
         await installXpi(info.xpi_file);
-        setNote(selfStatusEl, "Установлено: " + info.name + " навсегда", "ok");
+        setNote(selfStatusEl, "Installed: " + info.name + " permanently", "ok");
       } catch (permanentError) {
-        setNote(selfStatusEl, "Пробую временную установку...");
+        setNote(selfStatusEl, "Trying a temporary install...");
         const ok = Services.prompt.confirm(
           window,
-          "Amis — неподписанное расширение",
-          "Установить расширение временно? Оно не подписано Mozilla и получит " +
-          "доступ к страницам и данным браузера. Установка действует до перезапуска."
+          "Amis — unsigned extension",
+          "Install the extension temporarily? It is not signed by Mozilla and will get " +
+          "access to pages and browser data. The install lasts until restart."
         );
-        if (!ok) throw new Error("установка отменена");
+        if (!ok) throw new Error("install cancelled");
         await installTemporary(info.dir_name);
         setNote(
           selfStatusEl,
-          "Установлено временно (до перезапуска): " + info.name +
-          ". Для постоянной установки нужно разрешить неподписанные XPI.",
+          "Installed temporarily (until restart): " + info.name +
+          ". Permanent installation requires allowing unsigned XPIs.",
           "ok"
         );
       }
     } catch (error) {
-      setNote(selfStatusEl, "Ошибка: " + (error && error.message ? error.message : error), "err");
+      setNote(selfStatusEl, "Error: " + (error && error.message ? error.message : error), "err");
     } finally {
       installSelfButton.disabled = false;
     }
@@ -604,7 +602,7 @@
         resolve(comma === -1 ? result : result.slice(comma + 1));
       };
       reader.onerror = function () {
-        reject(reader.error || new Error("не удалось прочитать файл"));
+        reject(reader.error || new Error("failed to read file"));
       };
       reader.readAsDataURL(file);
     });
@@ -615,26 +613,26 @@
     const name = storeNameInput.value.trim();
     const description = storeDescInput.value.trim();
     if (!file) {
-      setNote(storeStatusEl, "Выберите файл .xpi или .zip", "err");
+      setNote(storeStatusEl, "Choose a .xpi or .zip file", "err");
       return;
     }
     if (!name) {
-      setNote(storeStatusEl, "Укажите название", "err");
+      setNote(storeStatusEl, "Enter a name", "err");
       return;
     }
     if (description.length < 10) {
-      setNote(storeStatusEl, "Описание — не короче 10 символов", "err");
+      setNote(storeStatusEl, "Description must be at least 10 characters", "err");
       return;
     }
     if (file.size > 64 * 1024 * 1024) {
-      setNote(storeStatusEl, "Файл больше 64 МБ", "err");
+      setNote(storeStatusEl, "File is larger than 64 MB", "err");
       return;
     }
     submitStoreButton.disabled = true;
-    setNote(storeStatusEl, "Читаю файл...");
+    setNote(storeStatusEl, "Reading file...");
     try {
       const dataBase64 = await readFileBase64(file);
-      setNote(storeStatusEl, "Отправляю на проверку...");
+      setNote(storeStatusEl, "Submitting for review...");
       const info = await api("/moderation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -645,12 +643,12 @@
           data_base64: dataBase64,
         }),
       });
-      let text = "Заявка " + info.id + " в очереди модерации";
-      if (info.remote && info.remote.ok) text += " · сервер модерации принял";
-      else if (info.remote && info.remote.error) text += " · сервер недоступен, сохранено локально";
+      let text = "Submission " + info.id + " is in the moderation queue";
+      if (info.remote && info.remote.ok) text += " · moderation server accepted";
+      else if (info.remote && info.remote.error) text += " · server unavailable, saved locally";
       setNote(storeStatusEl, text, "ok");
     } catch (error) {
-      setNote(storeStatusEl, "Ошибка: " + (error && error.message ? error.message : error), "err");
+      setNote(storeStatusEl, "Error: " + (error && error.message ? error.message : error), "err");
     } finally {
       submitStoreButton.disabled = false;
     }
@@ -665,7 +663,7 @@
       if (!base) return;
       api("/catalog").then(function (data) {
         if (!data || !Array.isArray(data.items) || !data.items.length) return;
-        render(data.items.map(normalize), "Каталог Amis + Rust-бэкенд");
+        render(data.items.map(normalize), "Amis catalog + Rust backend");
       }).catch(function () {
         // Keep the local catalog.
       });

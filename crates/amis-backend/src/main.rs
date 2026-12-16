@@ -391,7 +391,7 @@ fn handle(mut request: Request, state: Arc<State>) {
             (Method::Post, "/moderation") => {
                 let body = read_body(&mut request, 160 * 1024 * 1024)?;
                 let payload: custom::SubmitPayload =
-                    serde_json::from_value(body).map_err(|e| format!("форма: {e}"))?;
+                    serde_json::from_value(body).map_err(|e| format!("form: {e}"))?;
                 let conn = state.db.lock().map_err(db_error)?;
                 let endpoint = db::get_setting(&conn, "moderation.endpoint")
                     .map_err(db_error)?
@@ -551,7 +551,7 @@ fn handle(mut request: Request, state: Arc<State>) {
                 }
                 result
             }
-            _ => Err(format!("неизвестный маршрут: {method} {path}")),
+            _ => Err(format!("unknown route: {method} {path}")),
         }
     })();
 
